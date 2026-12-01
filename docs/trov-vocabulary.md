@@ -146,8 +146,9 @@ TRO attribute ───[trov:warrantedBy]───→ TRP attribute ───[tr
 | `trov:hasArtifact` | `ArtifactComposition` | `ResearchArtifact` | Links a composition to an artifact it contains. |
 | `trov:hasFingerprint` | `ArtifactComposition` | `CompositionFingerprint` | Links a composition to its fingerprint. |
 | `trov:hash` | `ResearchArtifact` or `CompositionFingerprint` | Object or array of objects | One or more hashes of an artifact's contents or of a composition's sorted artifact hash values. Each object contains `trov:hashAlgorithm` and `trov:hashValue`. |
-| `trov:hashAlgorithm` | (within `trov:hash` object) | Literal (string) | The algorithm used to compute the hash (e.g. `"sha256"`). The algorithms currently permitted are `"sha256"`, `"sha384"`, `"sha512"`, `"sha3-256"`, `"sha3-384"`, `"sha3-512"`, `"blake2b"`, `"blake2s"` and `"blake3"`. |
-| `trov:hashValue` | (within `trov:hash` object) | Literal (string) | The computed hash value, in lowercase hexadecimal. |
+| `trov:hashAlgorithm` | — | Literal (string) | The algorithm used to compute the hash (e.g. `"sha256"`). The algorithms currently permitted are `"sha256"`, `"sha384"`, `"sha512"`, `"sha3-256"`, `"sha3-384"`, `"sha3-512"`, `"blake2b"`, `"blake2s"`, `"blake3"` and `"hmac-sha256"`. |
+| `trov:hashValue` | — | Literal (string) | The computed hash value, in lowercase hexadecimal. |
+| `trov:hashKeyId` | — | Literal (string) | A name for the secret key used to compute a keyed hash. Currently permitted only when the `trov:hashAlgorithm` is `"hmac-sha256"`. |
 | `trov:mimeType` | `ResearchArtifact` | Literal (string) | The MIME type of an artifact, without parameters (e.g. `"text/csv"`). |
 
 ### Arrangement and Location Properties
@@ -292,7 +293,7 @@ TROV uses terms from the following external vocabularies:
 
 | Date | Change |
 |------|--------|
-| 2026-11-17 | Added `trov:signingMechanism`. |
+| 2026-12-01 | Added `trov:signingMechanism`, `trov:hashKeyId` and the `hmac-sha256` hash algorithm. |
 | 2026-04-08 | Added `ArrangementBinding` class, `trov:arrangement` and `trov:boundTo` properties. Updated ranges of `accessedArrangement`/`contributedToArrangement` to `ArrangementBinding`. |
 | 2026-03-26 | Added `trov:customTerm` property. Renamed "Named Individuals" to "Predefined Values". |
 | 2026-03-22 | Made `trov:publicKey` optional for X.509/CMS signing. Added `trov:createdWith` property. |

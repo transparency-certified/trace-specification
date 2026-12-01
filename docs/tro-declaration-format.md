@@ -308,7 +308,7 @@ The composition is the complete set of artifacts described by the TRO. Each arti
 |-------|------|----------|-------------|
 | `@id` | string | **Yes** | Identifier, conventionally a relative path like `"composition/1/artifact/0"`. Referenced by artifact locations. |
 | `@type` | string or array | **Yes** | Must be (or include) `"trov:ResearchArtifact"`. |
-| `trov:hash` | object or array | **Yes** | One or more hashes of the artifact's content. Each object contains `trov:hashAlgorithm` (e.g. `"sha256"`) and `trov:hashValue`. The algorithms currently permitted are `"sha256"`, `"sha384"`, `"sha512"`, `"sha3-256"`, `"sha3-384"`, `"sha3-512"`, `"blake2b"`, `"blake2s"` and `"blake3"`. Hash values must be lowercase hexadecimal. |
+| `trov:hash` | object or array | **Yes** | One or more hashes of the artifact's content. Each object contains `trov:hashAlgorithm` (e.g. `"sha256"`) and `trov:hashValue`. The algorithms currently permitted are `"sha256"`, `"sha384"`, `"sha512"`, `"sha3-256"`, `"sha3-384"`, `"sha3-512"`, `"blake2b"`, `"blake2s"`, `"blake3"` and `"hmac-sha256"`. Hash values must be lowercase hexadecimal. |
 | `trov:mimeType` | string | no | MIME type of the artifact, without parameters (e.g. `"text/plain"`, `"application/pdf"`, not `"text/plain; charset=utf-8"`). |
 
 #### Computing the Composition Fingerprint
@@ -806,7 +806,7 @@ The following is a minimal but complete TRO declaration describing a data file a
 
 | Date | Change |
 |------|--------|
-| 2026-11-17 | Rewrote [Identifier Conventions](#identifier-conventions) and [Verification](#tro-format-verification) sections. |
+| 2026-12-01 | Made `trov:signingMechanism` required. Required `trov:vocabularyVersion` to match the version in the `trov` prefix. Permitted the `hmac-sha256` hash algorithm. |
 | 2026-04-08 | Updated examples and field tables for ArrangementBinding. Fixed `schema:` prefix URI (trailing slash). |
 | 2026-03-26 | Added `trov:customTerm` to TRS section with example. |
 | 2026-03-22 | Made `trov:publicKey` optional for X.509/CMS signing. Added `trov:createdWith` to TRO root. |
