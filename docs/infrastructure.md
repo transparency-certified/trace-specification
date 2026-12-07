@@ -9,5 +9,5 @@ development of a proof-of-concept plugin for a SLURM cluster.
 Infrastructure elements include:
 * [TRACE Toolkit](trace-toolkit): A set of reusable programs and libraries
   implementing the TRACE specification.
-* [SLURM Plugin](slurm-plugin): Application of the trace-toolkit to TRACE-enable
+* [SLURM Plugin](https://transparency-certified.github.io/docs/applications-slurm-plugin/): Application of the trace-toolkit to TRACE-enable
   a SLURM cluster.

@@ -57,8 +57,12 @@ project:
         - file: docs/infrastructure.md
         - file: docs/trace-prototype.md
         - file: docs/trace-toolkit.md
-        - file: docs/slurm-plugin.md
-        - file: docs/sample-implementation.md
+        # The SLURM plugin page and the sample implementation moved to the
+        # project website.
+        - url: https://transparency-certified.github.io/docs/applications-slurm-plugin/
+          title: SLURM Plugin (project website)
+        - url: https://transparency-certified.github.io/example/provider-tutorial/
+          title: Provider Tutorial (project website)
     - title: Project Infrastructure
       children:
         - file: docs/documentation-infrastructure.md
