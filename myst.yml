@@ -49,6 +49,8 @@ project:
         - file: docs/conceptual-model.md
     - title: TRACE Specification
       children:
+        - file: docs/using-this-specification.md
+          title: Using This Specification
         - file: docs/specifications.md
           title: Overview
         - file: docs/tro-declaration-format.md
