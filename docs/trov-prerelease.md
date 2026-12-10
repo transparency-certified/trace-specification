@@ -176,12 +176,17 @@ The `schema:` terms appear on the TRO root node and on the TRS node.
 (migration-to-trov-01)=
 ## Migration to TROV 0.1
 
-Based on the current 0.1 draft, updating a pre-release TRO declaration to conform to TROV 0.1 involves the following changes. These steps may be revised as 0.1 is finalized.
+If your TRS writes pre-release TRO declarations, make the following changes so that it writes declarations conforming to TROV 0.1. These steps may be revised as 0.1 is finalized.
 
 1. **Update the namespace URI** in the `@context` block from `https://w3id.org/trace/2023/05/trov#` to `https://w3id.org/trace/trov/0.1#`.
-2. **Replace `trov:sha256`** with a `trov:hash` object containing `trov:hashAlgorithm` and `trov:hashValue`. For example, `"trov:sha256": "abc..."` becomes `"trov:hash": { "trov:hashAlgorithm": "sha256", "trov:hashValue": "abc..." }`.
-3. **Add `trov:vocabularyVersion`** property to the TRO root object (value `"0.1"`).
+2. **Replace `trov:sha256`** with `trov:hash`, specifying the algorithm and hash value via its `trov:hashAlgorithm` and `trov:hashValue` properties. For example, `"trov:sha256": "abc..."` becomes `"trov:hash": { "trov:hashAlgorithm": "sha256", "trov:hashValue": "abc..." }`.
+3. **Add `trov:vocabularyVersion`** to the TRO root object, with the value `"0.1"`.
 4. **Rename artifact location terms.** `trov:ArtifactLocus` → `trov:ArtifactLocation`, `trov:hasLocus` → `trov:hasArtifactLocation`, `trov:hasArtifact` (on locations) → `trov:artifact`, `trov:hasLocation` → `trov:path`.
+5. **Add `trov:signingMechanism`** to the TRO root object, with a value of `{ "@id": "trov:GPGSigning" }` or `{ "@id": "trov:X509CMSSigning" }`.
+6. **Add an `@base` property** to the `@context`, with a value unique to each TRO.
+7. **Replace `trov:name` and `trov:description`** in the TRS declaration with `schema:name` and `schema:description`. The terms `trov:owner`, `trov:contact` and `trov:url` have no TROV 0.1 equivalent; schema.org terms such as `schema:url` and `schema:email` can carry the same information.
+8. **If your TRS writes `schema:creator`**, make its value an object, a `schema:Person` or `schema:Organization`, instead of a string.
+9. **Update the `schema:` namespace URI** in the `@context` from `https://schema.org` to `https://schema.org/`.
 
 ---
 
@@ -189,4 +194,5 @@ Based on the current 0.1 draft, updating a pre-release TRO declaration to confor
 
 | Date | Change |
 |------|--------|
+| 2026-12-01 | Added migration steps for `trov:signingMechanism`, `@base`, the TRS declaration's `schema:` terms, `schema:creator` and the `schema:` namespace URI. |
 | 2026-03-09 | Initial publication. |

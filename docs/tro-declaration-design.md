@@ -38,7 +38,7 @@ This dual nature is the central architectural decision for TRO declarations: one
 
 Trusted Research Systems isolate computational workflows from researcher interaction during execution, guaranteeing that results reflect the submitted code and data without modification. Some TRS implementations go further — operating inside air-gapped enclaves at institutions handling confidential data, where there is no network access, no large dependency trees, and no runtime resolution of remote resources.
 
-A TRO producer writes JSON. It follows a schema. The `@context` block at the top is a fixed header that the producer copies from a template (e.g. one provided in [TRO Declaration Format](tro-declaration-format.md)). The rest of the document is a predictable tree of objects with known property names at known locations.
+A TRO producer writes JSON according to a strict schema, so that any tool, whether RDF-aware or not, can read the result. The `@context` block at the top is a header that the producer copies from a template (e.g. one provided in [TRO Declaration Format](tro-declaration-format.md)), setting the `@base` property to a unique value for each TRO. The rest of the document is a predictable tree of objects with known property names at known locations.
 
 **What producers need:**
 - A JSON Schema to validate against
@@ -105,7 +105,7 @@ The constraint is more restrictive than what RDF allows. You cannot rearrange th
 (the-context-is-the-bridge)=
 ## The `@context` Is the Bridge
 
-The `@context` block is the mechanism that connects the two perspectives. For JSON producers, it is a fixed header that can be copied from the [TRO Declaration Format](tro-declaration-format.md) examples and modified only if adding a namespace prefix. For RDF consumers, it is the mapping that turns JSON property names into globally unique URIs.
+The `@context` block is the mechanism that connects the two perspectives: it maps the declaration's short term names and element IDs to full URIs. A producer writes it by copying the header from the [TRO Declaration Format](tro-declaration-format.md) examples, setting the `@base` property to a unique value for each TRO and adding a namespace prefix for each other vocabulary the declaration uses.
 
 A TRO producer who follows the JSON Schema and preserves the `@context` is producing valid linked data. The transparency claims in that TRO are machine-readable, globally identifiable, and combinable with any other TRO or linked dataset on the web.
 
@@ -127,4 +127,5 @@ A TRO producer who follows the JSON Schema and preserves the `@context` is produ
 
 | Date | Change |
 |------|--------|
+| 2026-12-10 | Required the `@base` property to have a unique value for each TRO. |
 | 2026-02-23 | Initial publication. |
