@@ -99,7 +99,7 @@ The snapshot is a self-contained page: term inventory, known issues, migration s
 
 **Post-1.0:** The same workflow continues. Minor versions are backwards-compatible (add-only), but `trov-vocabulary.md` is still snapshotted before each merge. This keeps every version visible side by side at the head of `main`, and lets someone receiving a TRO that references a specific TROV version look up what terms were available when that TRO was produced.
 
-Snapshots and namespace URIs serve different purposes. Namespace URIs track compatibility — all 1.x versions share a namespace because they are backwards-compatible. Snapshots track what terms each version defined. TRO declarations post-0.1 include an explicit vocabulary version property so consumers can determine the specific minor version without parsing the namespace URI.
+Snapshots and namespace URIs serve different purposes. Namespace URIs track compatibility — all 1.x versions share a namespace because they are backwards-compatible. Snapshots track what terms each version defined. TRO declarations include `trov:vocabularyVersion` so consumers can determine the specific minor version without parsing the namespace URI.
 
 ```
 2023/05/trov#   →  frozen snapshot (trov-prerelease.md)
@@ -126,12 +126,11 @@ trov/2#         →  1.x frozen, new namespace, living docs describe latest 2.x 
 
 **Goal:** Produce a documented, testable baseline. Descriptive of deployed reality, with known issues resolved.
 
-**Authoritative sources (in priority order):**
+**Authoritative sources, in priority order:**
 
-1. **tro-utils source code** — the reference implementation. What it produces is what 0.1 means.
-2. **trov.ttl** — the formal OWL ontology. Currently incomplete; will be updated to match the above.
-3. **trov-shacl.ttl** — SHACL validation shapes. Currently partial; will be extended.
-4. **TROV Vocabulary Reference** (`trov-vocabulary.md`) — the human-readable specification.
+1. **[tro-checks](https://github.com/transparency-certified/tro-checks)**, the machine-checkable statement of what TRACE requires of a TRO declaration. Where anything below disagrees with it, tro-checks is right.
+2. **This Specification**, including the [TROV Vocabulary Reference](trov-vocabulary.md) and the [TRO Declaration Format](tro-declaration-format.md). It may state requirements that tro-checks does not yet check.
+3. **`trov.ttl` and `trov-shacl.ttl`**, the OWL ontology and SHACL shapes. They currently lag behind the Specification and will be updated to match it.
 
 **What is in 0.1 (draft — under discussion and subject to change before release):**
 
@@ -155,7 +154,6 @@ trov/2#         →  1.x frozen, new namespace, living docs describe latest 2.x 
 **Expected capabilities (introduced incrementally in 0.x releases):**
 
 - Formal namespace resolution via w3id.org with content negotiation. HTML for browsers, Turtle and JSON-LD for RDF tools.
-- Published `@context` file at a stable URI for reference. We recommend that TRO declarations embed the context inline so they remain self-contained.
 - JSON Schema for basic validation of TRO declarations.
 - Full set of SHACL shapes for validating TRO declarations and TRS certificates.
 - Complete warrant chain validation (TRO attributes → TRP attributes → TRS capabilities) implemented in tooling.

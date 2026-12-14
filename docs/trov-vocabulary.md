@@ -17,7 +17,6 @@ Term reference for the Transparent Research Object Vocabulary (TROV). Lists ever
 | [TRO Attribute Types](#predefined-values-tro-attribute-types) | Transparency claims about a TRO as a whole |
 | [Cardinality Constraints](#cardinality-constraints) | Required vs optional properties and their multiplicities |
 | [External Vocabularies](#external-vocabularies-used) | RDF, RDFS, and schema.org terms used alongside TROV |
-| [Known Limitations](#known-limitations) | Scope boundaries and open questions for 0.1 |
 | [Notes](#trov-vocab-notes) | JSON-LD context, design rationale, relationship to pre-release |
 
 For the conceptual background motivating this vocabulary, see the [TRACE Conceptual Model](conceptual-model.md). For the JSON-LD format used to express TRO declarations, see [TRO Declaration Format](tro-declaration-format.md). For the design rationale behind the JSON-LD format, see [TRO Declaration Design](tro-declaration-design.md).
@@ -57,25 +56,37 @@ For the conceptual background motivating this vocabulary, see the [TRACE Concept
 |-------|-------------|
 | `trov:ArtifactCollection` | Base class for collections of one or more artifacts. |
 | `trov:ArtifactComposition` | The set of all digital artifacts described by a TRO, identified by a composition fingerprint. Subclass of `ArtifactCollection`. |
-| `trov:ResearchArtifact` | A digital object (file, dataset, or bitstream) identified by a content hash. |
+| `trov:ResearchArtifact` | A digital object (file, dataset, or bitstream), with a hash of its content. |
 | `trov:CompositionFingerprint` | A hash computed over the sorted hashes of all artifacts in a composition. Enables identifying TROs that describe the same set of artifacts. |
 
 ### Arrangements and Locations
 
 | Class | Description |
 |-------|-------------|
-| `trov:ArtifactArrangement` | A named collection of artifact locations. Arrangements are linked to performances as inputs or outputs. |
+| `trov:ArtifactArrangement` | A named collection of artifact locations. Performances access and contribute to arrangements. |
 | `trov:ArtifactLocation` | The placement of a specific artifact within an arrangement. Links one artifact to one resource path. |
 | `trov:ArrangementBinding` | Binds an arrangement to a TRP at a specific path. Used when a TRP accesses or contributes to an arrangement at a particular location. |
 
 ### The Warrant Chain: Attributes and Capabilities
 
-The warrant chain is TROV's mechanism for accountability. When transparency claims are made about a TRO, the warrant chain records who is responsible for them.
+The warrant chain is TROV's mechanism for accountability. When transparency claims are made about a TRO, the warrant chain records who is responsible for them. Each arrow below is a `trov:warrantedBy` link, from a claim to what warrants it.
+
+A transparency claim about a performance is warranted by a capability of the TRS:
 
 ```
-TRO attribute
-  ← warranted by → TRP attribute
-    ← warranted by → TRS capability
+TRP attribute ───[trov:warrantedBy]───→ TRS capability
+```
+
+A transparency claim about the TRO as a whole may be warranted directly by a capability of the TRS:
+
+```
+TRO attribute ───[trov:warrantedBy]───→ TRS capability
+```
+
+Or it may be warranted by claims about the TRO's performances, which are in turn warranted by capabilities of the TRS:
+
+```
+TRO attribute ───[trov:warrantedBy]───→ TRP attribute ───[trov:warrantedBy]───→ TRS capability
 ```
 
 | Class | Description |
@@ -83,9 +94,11 @@ TRO attribute
 | `trov:TREAttribute` | Base class for attributes of a TRS, TRP, or TRO. |
 | `trov:TRSAttribute` | An attribute of a TRS. Subclass of `TREAttribute`. |
 | `trov:TRSCapability` | A declared ability of a TRS to enforce a specific transparency condition. Subclass of `TRSAttribute`. |
-| `trov:TRSPolicy` | A TRS-level assertion about a capability. Subclass of `TRSCapability`. Under redesign — see Known Limitations. |
+| `trov:TRSCapabilityType` | The superclass of custom capability types, declared with `trov:customTerm`. Subclass of `TRSCapability`. |
+| `trov:TRSPolicy` | A TRS-level assertion about a capability. Subclass of `TRSCapability`. Under redesign. |
 | `trov:TRPAttribute` | A transparency claim about the conditions under which a specific TRP was conducted. Subclass of `TREAttribute`. |
-| `trov:TROAttribute` | A transparency claim about a TRO as a whole, warranted by attributes of its constituent TRPs. Subclass of `TREAttribute`. |
+| `trov:TRPAttributeType` | The superclass of custom TRP attribute types, declared with `trov:customTerm`. Subclass of `TRPAttribute`. |
+| `trov:TROAttribute` | A transparency claim about a TRO as a whole, warranted by TRS capabilities, directly or through attributes of its TRPs. Subclass of `TREAttribute`. |
 
 ---
 
@@ -96,9 +109,10 @@ TRO attribute
 
 | Property | Domain | Range | Description |
 |----------|--------|-------|-------------|
-| `trov:vocabularyVersion` | `TransparentResearchObject` | Literal (string) | The TROV vocabulary version this declaration conforms to (e.g. `"0.1"`). |
+| `trov:vocabularyVersion` | `TransparentResearchObject` | Literal (string) | The TROV vocabulary version this declaration conforms to (e.g. `"0.1"`), matching the version in the `trov` prefix. |
 | `trov:wasAssembledBy` | `TransparentResearchObject` | `TrustedResearchSystem` | Links a TRO to the TRS that produced and signed it. |
-| `trov:createdWith` | `TransparentResearchObject` | `schema:SoftwareApplication` | Software tool that generated this TRO declaration (optional). Value includes `schema:name` and `schema:softwareVersion`. |
+| `trov:signingMechanism` | `TransparentResearchObject` | `trov:GPGSigning` or `trov:X509CMSSigning` | The mechanism employed to sign the TRO declaration. |
+| `trov:createdWith` | `TransparentResearchObject` | `schema:SoftwareApplication` | The software that generated this TRO declaration (optional). |
 | `trov:wasTimestampedBy` | `TransparentResearchObject` | `TimeStampingAuthority` | Links a TRO to a TSA that timestamped the TRS signature. |
 | `trov:hasComposition` | `TransparentResearchObject` | `ArtifactComposition` | Links a TRO to the composition of artifacts it describes. |
 | `trov:hasArrangement` | `TransparentResearchObject` | `ArtifactArrangement` | Links a TRO to an artifact arrangement it describes. |
@@ -111,7 +125,7 @@ TRO attribute
 |----------|--------|-------|-------------|
 | `trov:hasCapability` | `TrustedResearchSystem` | `TRSCapability` | Links a TRS to a capability it declares. |
 | `trov:publicKey` | `TrustedResearchSystem` | Literal | The TRS's public key (optional). Required for GPG signing (binds the key to the signed declaration content). Not needed for X.509/CMS (the certificate chain is in the `.p7s` file). |
-| `trov:customTerm` | `TrustedResearchSystem` | Resource | Declares a custom term that extends a TROV class. Each value is a resource with an `rdfs:subClassOf` triple connecting it to the TROV class it extends. See [TROV Extension Guide](trov-extension-guide.md#declaring-custom-types-in-the-declaration). |
+| `trov:customTerm` | `TrustedResearchSystem` | Resource | Declares a custom term that extends a TROV class. Each value is a resource with an `rdfs:subClassOf` triple connecting it to `trov:TRSCapabilityType` (for a capability) or `trov:TRPAttributeType` (for a performance attribute). See [TROV Extension Guide](trov-extension-guide.md#declaring-custom-types-in-the-declaration). |
 
 ### TRP Properties
 
@@ -123,8 +137,8 @@ TRO attribute
 | `trov:arrangement` | `ArrangementBinding` | `ArtifactArrangement` | Links a binding to the arrangement it binds. |
 | `trov:boundTo` | `ArrangementBinding` | Literal (string) | Where the arrangement was accessible to the TRP (optional). Relative paths in the arrangement resolve against this. |
 | `trov:hasPerformanceAttribute` | `TrustedResearchPerformance` | `TRPAttribute` | Links a TRP to a transparency attribute claimed for it. |
-| `trov:startedAtTime` | `TrustedResearchPerformance` | Literal (ISO 8601 string) | When the performance began. |
-| `trov:endedAtTime` | `TrustedResearchPerformance` | Literal (ISO 8601 string) | When the performance ended. |
+| `trov:startedAtTime` | `TrustedResearchPerformance` | Literal (ISO 8601 string) | When the performance began, in the form given in the [TRO Declaration Format](tro-declaration-format.md). |
+| `trov:endedAtTime` | `TrustedResearchPerformance` | Literal (ISO 8601 string) | When the performance ended, in the form given in the [TRO Declaration Format](tro-declaration-format.md). |
 
 ### Composition and Artifact Properties
 
@@ -133,9 +147,10 @@ TRO attribute
 | `trov:hasArtifact` | `ArtifactComposition` | `ResearchArtifact` | Links a composition to an artifact it contains. |
 | `trov:hasFingerprint` | `ArtifactComposition` | `CompositionFingerprint` | Links a composition to its fingerprint. |
 | `trov:hash` | `ResearchArtifact` or `CompositionFingerprint` | Object or array of objects | One or more hashes of an artifact's contents or of a composition's sorted artifact hash values. Each object contains `trov:hashAlgorithm` and `trov:hashValue`. |
-| `trov:hashAlgorithm` | (within `trov:hash` object) | Literal (string) | The algorithm used to compute the hash (e.g. `"sha256"`, `"hmac-sha256"`). |
-| `trov:hashValue` | (within `trov:hash` object) | Literal (string) | The computed hash value. |
-| `trov:mimeType` | `ResearchArtifact` | Literal (string) | The MIME type of an artifact. |
+| `trov:hashAlgorithm` | — | Literal (string) | The algorithm used to compute the hash (e.g. `"sha256"`). The algorithms currently permitted, with the number of hexadecimal digits each produces in parentheses, are `"sha256"` (64), `"sha384"` (96), `"sha512"` (128), `"sha3-256"` (64), `"sha3-384"` (96), `"sha3-512"` (128), `"blake2b"` (128), `"blake2s"` (64), `"blake3"` (64) and `"hmac-sha256"` (64). |
+| `trov:hashValue` | — | Literal (string) | The computed hash value, in lowercase hexadecimal. |
+| `trov:hashKeyId` | — | Literal (string) | A name for the secret key used to compute a keyed hash. Currently permitted only when the `trov:hashAlgorithm` is `"hmac-sha256"`. |
+| `trov:mimeType` | `ResearchArtifact` | Literal (string) | The MIME type of an artifact, without parameters (e.g. `"text/csv"`). |
 
 ### Arrangement and Location Properties
 
@@ -150,7 +165,7 @@ TRO attribute
 | Property | Domain | Range | Description |
 |----------|--------|-------|-------------|
 | `trov:warrantedBy` | `TRPAttribute` | `TRSCapability` | Links a performance attribute to the TRS capability that justifies it. |
-| `trov:warrantedBy` | `TROAttribute` | `TRPAttribute` | Links a TRO attribute to the performance attribute(s) that justify it. |
+| `trov:warrantedBy` | `TROAttribute` | `TRSCapability` or `TRPAttribute` | Links a TRO attribute to the capability or performance attribute that justifies it. |
 
 ---
 
@@ -159,63 +174,64 @@ TRO attribute
 
 The following capability types are currently defined. This list is designed to grow as new transparency conditions are identified by the research community.
 
-### Capabilities Implemented by tro-utils / SIVACOR
-
-| Individual | Parent | Description |
+| Capability | Parent | Description |
 |------------|--------|-------------|
-| `trov:CanProvideInternetIsolation` | `TRSCapability` | The TRS can isolate computations from network access during a TRP. |
-| `trov:CanRecordInternetAccess` | `TRSCapability` | The TRS can record all network accesses made during a TRP. |
-
-### Additional Capabilities Under Discussion
-
-| Individual | Parent | Description |
-|------------|--------|-------------|
-| `trov:CanIsolateEnvironment` | `TRSCapability` | The TRS can prevent access to the host environment during a TRP (e.g., sandbox or container execution). |
+| `trov:CanProvideInternetIsolation` | `TRSCapability` | The TRS can prevent Internet access during a TRP. |
+| `trov:CanRecordInternetAccess` | `TRSCapability` | The TRS can record all Internet accesses made during a TRP. |
+| `trov:CanIsolateEnvironment` | `TRSCapability` | The TRS can prevent code from accessing anything on the host computer outside the environment it is run in. |
 | `trov:CanPreventAuthorIntervention` | `TRSCapability` | The TRS can prevent author intervention during a TRP (e.g., fully automated execution). |
-| `trov:CanExcludeInputs` | `TRSCapability` | The TRS can exclude input data from a TRO produced during a TRP. |
-| `trov:CanExcludeOutputs` | `TRSCapability` | The TRS can exclude output data from a TRO produced during a TRP. |
-| `trov:CanEnsureInputDataIncludedInTROPackage` | `TRSCapability` | The TRS can ensure all input data is included in the TRO package. |
-| `trov:CanRequireInputDataExistsBeforeRun` | `TRSCapability` | The TRS can require all input data exists prior to a TRP. |
-| `trov:CanRequireInputDataLocalBeforeRun` | `TRSCapability` | The TRS can require all input data is stored locally prior to a TRP. |
-| `trov:CanEnsureInputDataPersistsAfterRun` | `TRSCapability` | The TRS can ensure all input data persists after a TRP. |
-| `trov:CanEnsureOutputDataIncludedInTROPackage` | `TRSCapability` | The TRS can ensure all output data is included in the TRO package. |
-| `trov:CanEnsureCodeIncludedInTROPackage` | `TRSCapability` | The TRS can ensure all custom code is included in the TRO package. |
-| `trov:CanRecordSoftwareEnvironment` | `TRSCapability` | The TRS can record a full description of the software environment. |
-| `trov:CanDetectInternetAccess` | `TRSCapability` | The TRS can detect Internet access during a TRP. |
-| `trov:CanEnforceInternetIsolation` | `TRSCapability` | The TRS can enforce Internet isolation during a TRP. |
-| `trov:CanPreventUserInteractionDuringRun` | `TRSCapability` | The TRS can prevent user interaction during a TRP. |
-| `trov:CanEnforceCapabilitiesTechnically` | `TRSCapability` | The TRS can enforce all of its declared capabilities through technical means (as opposed to policy-based enforcement). |
+| `trov:CanExcludeInputs` | `TRSCapability` | The TRS can exclude input data from a TRO package. |
+| `trov:CanExcludeOutputs` | `TRSCapability` | The TRS can exclude outputs from a TRO package. |
+| `trov:CanEnsureInputDataIncludedInTROPackage` | `TRSCapability` | The TRS can ensure that the TRO package contains all input data used by the computations the TRO describes. |
+| `trov:CanRequireInputDataLocalBeforeRun` | `TRSCapability` | The TRS can require that all data used by a TRP is present on the TRS before the TRP starts. |
+| `trov:CanEnsureInputDataPersistsAfterRun` | `TRSCapability` | The TRS can keep all input data for the computations described by a TRO after they finish. |
+| `trov:CanEnsureOutputDataIncludedInTROPackage` | `TRSCapability` | The TRS can ensure that the TRO package contains all outputs of the computations the TRO describes. |
+| `trov:CanEnsureCodeIncludedInTROPackage` | `TRSCapability` | The TRS can ensure that the TRO package contains all code run by the computations the TRO describes, other than installed software. |
+| `trov:CanRecordSoftwareEnvironment` | `TRSCapability` | The TRS can record a full description of the software environment code is run in. |
+| `trov:CanEnforceCapabilitiesTechnically` | `TRSCapability` | The TRS can enforce all of its declared capabilities by software or system configuration. |
 
 ---
 
 (predefined-values-trp-attribute-types)=
 ## Predefined Values: TRP Attribute Types
 
-| Individual | Parent | Warranted By | Description |
-|------------|--------|-------------|-------------|
-| `trov:InternetIsolation` | `TRPAttribute` | `trov:CanProvideInternetIsolation` | The TRP was conducted without network access. |
-| `trov:InternetAccessRecording` | `TRPAttribute` | `trov:CanRecordInternetAccess` | All network accesses during the TRP were recorded. |
+| Attribute | Parent | Warranted By | Description |
+|-----------|--------|--------------|-------------|
+| `trov:InternetIsolation` | `TRPAttribute` | `trov:CanProvideInternetIsolation` | The TRP was conducted without Internet access. |
+| `trov:InternetAccessRecording` | `TRPAttribute` | `trov:CanRecordInternetAccess` | All Internet accesses during the TRP were recorded. |
+| `trov:EnvironmentIsolation` | `TRPAttribute` | `trov:CanIsolateEnvironment` | The code could not access anything on the host computer outside the environment it was run in. |
+| `trov:NonInteractiveExecution` | `TRPAttribute` | `trov:CanPreventAuthorIntervention` | The TRP was conducted without author intervention. |
+| `trov:RequiredInputDataLocalBeforeRun` | `TRPAttribute` | `trov:CanRequireInputDataLocalBeforeRun` | All data used by the TRP was present on the TRS before the TRP started. |
+| `trov:SoftwareEnvironmentRecorded` | `TRPAttribute` | `trov:CanRecordSoftwareEnvironment` | A full description of the software environment the code was run in was recorded. |
+| `trov:CapabilitiesTechnicallyEnforced` | `TRPAttribute` | `trov:CanEnforceCapabilitiesTechnically` | The conditions claimed for the TRP were enforced by software or system configuration. |
 
 ---
 
 (predefined-values-tro-attribute-types)=
 ## Predefined Values: TRO Attribute Types
 
-| Individual | Parent | Warranted By | Description |
-|------------|--------|-------------|-------------|
-| `trov:IncludesAllInputData` | `TROAttribute` | _(TRP attributes)_ | The TRO composition includes all input data employed in creating the TRO. |
+| Attribute | Parent | Warranted By | Description |
+|-----------|--------|--------------|-------------|
+| `trov:IdentifiesAllInputData` | `TROAttribute` | _(TRP attributes)_ | The TRO identifies all input data used by the computations it describes. |
+| `trov:InputDataPersistedAfterRun` | `TROAttribute` | `trov:CanEnsureInputDataPersistsAfterRun` | The TRS kept all input data for the computations described by the TRO after they finished. |
+| `trov:AllInputDataIncludedInTROPackage` | `TROAttribute` | `trov:CanEnsureInputDataIncludedInTROPackage` | The TRO package contains all input data used by the computations the TRO describes. |
+| `trov:OutputDataIncludedInTROPackage` | `TROAttribute` | `trov:CanEnsureOutputDataIncludedInTROPackage` | The TRO package contains all outputs of the computations the TRO describes. |
+| `trov:CodeIncludedInTROPackage` | `TROAttribute` | `trov:CanEnsureCodeIncludedInTROPackage` | The TRO package contains all code run by the computations the TRO describes, other than installed software. |
+| `trov:InputsExcluded` | `TROAttribute` | `trov:CanExcludeInputs` | Some input data used by the computations the TRO describes was excluded from the TRO package. |
+| `trov:OutputsExcluded` | `TROAttribute` | `trov:CanExcludeOutputs` | Some outputs of the computations the TRO describes were excluded from the TRO package. |
 
 ---
 
 (cardinality-constraints)=
 ## Cardinality Constraints
 
-The following constraints are defined in SHACL shapes and enforced during validation.
+The table below declares the cardinality of each property.
 
-| Shape | Property | Constraint |
+| Element | Property | Constraint |
 |-------|----------|------------|
 | TRO | `trov:vocabularyVersion` | Exactly 1 (string) |
 | TRO | `trov:wasAssembledBy` | Exactly 1 TRS |
+| TRO | `trov:signingMechanism` | Exactly 1 |
 | TRO | `trov:wasTimestampedBy` | At most 1 TSA |
 | TRO | `trov:createdWith` | At most 1 (object) |
 | TRO | `trov:hasComposition` | Exactly 1 |
@@ -242,21 +258,7 @@ TROV uses terms from the following external vocabularies:
 |--------|-----------|-------|
 | `rdf:` | `http://www.w3.org/1999/02/22-rdf-syntax-ns#` | `rdf:type` |
 | `rdfs:` | `http://www.w3.org/2000/01/rdf-schema#` | `rdfs:comment`, `rdfs:Class`, `rdfs:subClassOf` |
-| `schema:` | `https://schema.org` | `schema:CreativeWork`, `schema:Organization`, `schema:creator`, `schema:name`, `schema:description`, `schema:dateCreated`. Optional — used in tro-utils for TRO and TRS metadata but not required for conformance. See [TRO Declaration Format — dependency boundary](tro-declaration-format.md#the-context-block). |
-
----
-
-(known-limitations)=
-## Known Limitations
-
-| Limitation | Disposition |
-|-----------|------------|
-| Only two TRP attribute types defined (`InternetIsolation`, `InternetAccessRecording`) | Acceptable for 0.1 — new types can be added without breaking changes |
-| Only one TRO attribute type defined (`IncludesAllInputData`) | Acceptable for 0.1 — same reasoning |
-| `trov:publicKey` optional — required for GPG, not needed for X.509/CMS | Resolved: see [TRO Packages — Signing identity and trust](tro-packages.md#signing-identity-and-trust) |
-| No `trov:signingMechanism` property to identify the signing approach | Resolve for 0.1 |
-| `TRSPolicy` / `trov:hasPolicy` defined but not wired up | Deferred to 0.2 |
-| `trov:TimeStampingAuthority` wraps an external concept (RFC 3161 TSA) | Acceptable for 0.1 — no standard RDF class exists; candidate for replacement if one emerges |
+| `schema:` | `https://schema.org/` | `schema:Organization`, `schema:creator`, `schema:name`, `schema:description`, `schema:dateCreated`. Optional — used in tro-utils for TRO and TRS metadata but not required for conformance. See [TRO Declaration Format — The `@context` Block](tro-declaration-format.md#the-context-block). |
 
 ---
 
@@ -267,7 +269,7 @@ TROV uses terms from the following external vocabularies:
 
 **Extensibility.** The capability and attribute type lists are designed to be extended. New TRS capability types and corresponding performance/TRO attribute types can be added as new transparency conditions are identified. Existing TRS certificates and TRO declarations remain valid when new types are introduced.
 
-**Signing mechanism.** TROV is agnostic to the specific signing technology. Current implementations use GPG and X.509/CMS. For GPG, `trov:publicKey` is required in the declaration to bind the key to the signed content. For X.509/CMS, the certificate chain in the `.p7s` file provides identity binding, so `trov:publicKey` is not needed. See [TRO Packages — Signing identity and trust](tro-packages.md#signing-identity-and-trust) for details. A proposed `trov:signingMechanism` property is under review for 0.1.
+**Signing mechanism.** TROV is agnostic to the specific signing technology. Current implementations use GPG and X.509/CMS. For GPG, `trov:publicKey` is required in the declaration to bind the key to the signed content. For X.509/CMS, the certificate chain in the `.p7s` file provides identity binding, so `trov:publicKey` is not needed. See [TRO Packages — Signing identity and trust](tro-packages.md#signing-identity-and-trust) for details. The `trov:signingMechanism` property identifies which is used.
 
 **Interoperability.** TROV aims to be interoperable with, rather than to replace, current and future Research Object standards (e.g., RO-Crate), archival formats (e.g., BagIt), and repository layouts. TROV complements the W3C PROV-O ontology for describing general provenance relationships.
 
@@ -279,6 +281,7 @@ TROV uses terms from the following external vocabularies:
 
 | Date | Change |
 |------|--------|
+| 2026-12-13 | Added `trov:signingMechanism`, `trov:hashKeyId` and the `hmac-sha256` hash algorithm. Replaced the predefined capabilities and attributes with 13 capabilities, 7 TRP attributes and 7 TRO attributes. Renamed `trov:IncludesAllInputData` to `trov:IdentifiesAllInputData`. Added `trov:TRSCapabilityType` and `trov:TRPAttributeType`, and stated the length of each hash algorithm's values. |
 | 2026-04-08 | Added `ArrangementBinding` class, `trov:arrangement` and `trov:boundTo` properties. Updated ranges of `accessedArrangement`/`contributedToArrangement` to `ArrangementBinding`. |
 | 2026-03-26 | Added `trov:customTerm` property. Renamed "Named Individuals" to "Predefined Values". |
 | 2026-03-22 | Made `trov:publicKey` optional for X.509/CMS signing. Added `trov:createdWith` property. |

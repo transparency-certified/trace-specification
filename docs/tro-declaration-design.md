@@ -38,7 +38,7 @@ This dual nature is the central architectural decision for TRO declarations: one
 
 Trusted Research Systems isolate computational workflows from researcher interaction during execution, guaranteeing that results reflect the submitted code and data without modification. Some TRS implementations go further — operating inside air-gapped enclaves at institutions handling confidential data, where there is no network access, no large dependency trees, and no runtime resolution of remote resources.
 
-A TRO producer writes JSON. It follows a schema. The `@context` block at the top is a fixed header that the producer copies from a template (e.g. one provided in [TRO Declaration Format](tro-declaration-format.md)). The rest of the document is a predictable tree of objects with known property names at known locations.
+A TRO producer writes JSON according to a strict schema, so that any tool, whether RDF-aware or not, can read the result. The `@context` block at the top is a header that the producer copies from a template (e.g. one provided in [TRO Declaration Format](tro-declaration-format.md)), setting the `@base` property to a unique value for each TRO. The rest of the document is a predictable tree of objects with known property names at known locations.
 
 **What producers need:**
 - A JSON Schema to validate against
@@ -68,11 +68,11 @@ The same document loaded into a triplestore (in memory or persistent) becomes a 
 
 These queries work without coordination between the institutions that produced the TROs. The `@context` maps JSON property names to globally unique URIs, so `trov:hasCapability` in one institution's TRO means the same thing as `trov:hasCapability` in another's.
 
-**Warrant chain validation.** The TROV conceptual model defines a warrant chain: TRO attributes are warranted by TRP attributes, which are in turn warranted by TRS capabilities. When the full chain is present, it provides machine-verifiable justification for every transparency claim. In JSON, verifying this chain requires navigating the document tree and matching identifiers. In RDF, it is a graph traversal — SPARQL queries can walk the `trov:warrantedBy` links, and SHACL shapes can confirm that the chain is structurally complete.
+**Warrant chain validation.** The TROV conceptual model defines a warrant chain: TRO attributes are warranted by TRS capabilities, directly or through TRP attributes, which are in turn warranted by TRS capabilities. When the full chain is present, it provides machine-verifiable justification for every transparency claim. In JSON, verifying this chain requires navigating the document tree and matching identifiers. In RDF, it is a graph traversal: SPARQL queries can walk the `trov:warrantedBy` links, and SHACL shapes can confirm that the chain is structurally complete.
 
 **Reasoning over collections.** A triplestore holding TROs from many sources becomes a knowledge base. Consumers can ask questions that no single TRO can answer: What fraction of TROs were produced under conditions of internet isolation? Which artifacts have been independently produced by different TRSs? Are there TRPs that accessed the same input data but were conducted under different transparency attributes? Do all computations in the transitive provenance of a given set of artifacts meet a specified set of transparency requirements? These aggregate queries are the basis for meta-analyses of computational transparency.
 
-**TROV tooling leverages RDF.** The trov-validate and trov-report tools we are developing use SPARQL and SHACL internally to validate warrant chains, check structural conformance, and generate human-readable summaries. The tools accept a TRO declaration as input and produce validation results or HTML/PDF reports as output.
+**TROV tooling leverages RDF.** The TRO verification and reporting tools we are developing use SPARQL and SHACL internally to validate warrant chains, check structural conformance, and generate human-readable summaries. The tools accept a TRO declaration as input and produce validation results or HTML/PDF reports as output.
 
 ### For data repositories and aggregators
 
@@ -105,7 +105,7 @@ The constraint is more restrictive than what RDF allows. You cannot rearrange th
 (the-context-is-the-bridge)=
 ## The `@context` Is the Bridge
 
-The `@context` block is the mechanism that connects the two perspectives. For JSON producers, it is a fixed header that can be copied from the [TRO Declaration Format](tro-declaration-format.md) examples and modified only if adding a namespace prefix. For RDF consumers, it is the mapping that turns JSON property names into globally unique URIs.
+The `@context` block is the mechanism that connects the two perspectives: it maps the declaration's short term names and element IDs to full URIs. A producer writes it by copying the header from the [TRO Declaration Format](tro-declaration-format.md) examples, setting the `@base` property to a unique value for each TRO and adding a namespace prefix for each other vocabulary the declaration uses.
 
 A TRO producer who follows the JSON Schema and preserves the `@context` is producing valid linked data. The transparency claims in that TRO are machine-readable, globally identifiable, and combinable with any other TRO or linked dataset on the web.
 
@@ -127,4 +127,5 @@ A TRO producer who follows the JSON Schema and preserves the `@context` is produ
 
 | Date | Change |
 |------|--------|
+| 2026-12-13 | Required the `@base` property to have a unique value for each TRO. |
 | 2026-02-23 | Initial publication. |
