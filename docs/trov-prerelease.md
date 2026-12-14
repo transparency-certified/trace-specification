@@ -194,5 +194,5 @@ If your TRS writes pre-release TRO declarations, make the following changes so t
 
 | Date | Change |
 |------|--------|
-| 2026-12-01 | Added migration steps for `trov:signingMechanism`, `@base`, the TRS declaration's `schema:` terms, `schema:creator` and the `schema:` namespace URI. |
+| 2026-12-13 | Added migration steps for `trov:signingMechanism`, `@base`, the TRS declaration's `schema:` terms, `schema:creator` and the `schema:` namespace URI. |
 | 2026-03-09 | Initial publication. |

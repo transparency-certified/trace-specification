@@ -179,7 +179,7 @@ If a concept you defined in your namespace is later standardized as a `trov:` te
 
 | Date | Change |
 |------|--------|
-| 2026-11-20 | Limited custom types to capability and performance attribute types. |
+| 2026-12-13 | Limited custom types to capability and performance attribute types. |
 | 2026-03-26 | Added `trov:customTerm` and embedded type declarations for custom capabilities, attributes, and signing mechanisms. |
 | 2026-02-23 | Initial publication. |
 

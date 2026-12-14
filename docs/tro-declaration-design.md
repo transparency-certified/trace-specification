@@ -127,5 +127,5 @@ A TRO producer who follows the JSON Schema and preserves the `@context` is produ
 
 | Date | Change |
 |------|--------|
-| 2026-12-10 | Required the `@base` property to have a unique value for each TRO. |
+| 2026-12-13 | Required the `@base` property to have a unique value for each TRO. |
 | 2026-02-23 | Initial publication. |
