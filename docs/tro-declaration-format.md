@@ -622,7 +622,7 @@ The following is a minimal but complete TRO declaration describing a data file a
         "rdfs":   "http://www.w3.org/2000/01/rdf-schema#",
         "trov":   "https://w3id.org/trace/trov/0.1#",
         "schema": "https://schema.org/",
-        "@base":  "https://trs.example.org/tro/3f2a9c/"
+        "@base":  "https://transparency-certified.github.io/trace-specification/example-trs/tro/3f2a9c/"
     },
     "@graph": [
         {
@@ -637,23 +637,25 @@ The following is a minimal but complete TRO declaration describing a data file a
             "schema:dateCreated": "2024-06-15T14:30:00Z",
 
             "trov:wasAssembledBy": {
-                "@id": "https://trs.example.org/",
+                "@id": "https://transparency-certified.github.io/trace-specification/example-trs/",
                 "@type": ["trov:TrustedResearchSystem", "schema:Organization"],
                 "schema:name": "Example TRS",
                 "schema:description": "A TRS that enforces Internet isolation",
                 "trov:publicKey": "-----BEGIN PGP PUBLIC KEY BLOCK-----\n...\n-----END PGP PUBLIC KEY BLOCK-----\n",
                 "trov:hasCapability": [
                     {
-                        "@id": "https://trs.example.org/capability/internet-isolation",
+                        "@id": "https://transparency-certified.github.io/trace-specification/example-trs/capability/internet-isolation",
                         "@type": "trov:CanProvideInternetIsolation"
                     }
                 ]
             },
 
             "trov:createdWith": {
+                "@id": "created-with",
                 "@type": "schema:SoftwareApplication",
-                "schema:name": "tro-utils",
-                "schema:softwareVersion": "0.2.2"
+                "schema:name": "Example TRO writer",
+                "schema:softwareVersion": "1.0",
+                "schema:url": "https://transparency-certified.github.io/trace-specification/example-trs/software/"
             },
 
             "trov:wasTimestampedBy": {
@@ -669,6 +671,7 @@ The following is a minimal but complete TRO declaration describing a data file a
                     "@id": "fingerprint",
                     "@type": "trov:CompositionFingerprint",
                     "trov:hash": {
+                        "@id": "fingerprint/hash/0",
                         "trov:hashAlgorithm": "sha256",
                         "trov:hashValue": "dd98ec1402795231d1ed39dc64336f9771411aaff6e916e3bd6f5107bf28d474"
                     }
@@ -678,6 +681,7 @@ The following is a minimal but complete TRO declaration describing a data file a
                         "@id": "composition/1/artifact/0",
                         "@type": "trov:ResearchArtifact",
                         "trov:hash": {
+                            "@id": "composition/1/artifact/0/hash/0",
                             "trov:hashAlgorithm": "sha256",
                             "trov:hashValue": "d0c804c3db78dbfa3d9a9206c5140f692c5f6735d2ed1f325d817a4e3bce713c"
                         },
@@ -687,6 +691,7 @@ The following is a minimal but complete TRO declaration describing a data file a
                         "@id": "composition/1/artifact/1",
                         "@type": "trov:ResearchArtifact",
                         "trov:hash": {
+                            "@id": "composition/1/artifact/1/hash/0",
                             "trov:hashAlgorithm": "sha256",
                             "trov:hashValue": "068eeb145bad28caf162afe17344cbfa8d302036f9d275a3a10c36a49aca696a"
                         },
@@ -696,6 +701,7 @@ The following is a minimal but complete TRO declaration describing a data file a
                         "@id": "composition/1/artifact/2",
                         "@type": "trov:ResearchArtifact",
                         "trov:hash": {
+                            "@id": "composition/1/artifact/2/hash/0",
                             "trov:hashAlgorithm": "sha256",
                             "trov:hashValue": "fb986b83d00a50a45a52c8313d8e9f4b9963ca1cb979a18830bc8770c7106516"
                         },
@@ -756,7 +762,7 @@ The following is a minimal but complete TRO declaration describing a data file a
                     "@id": "trp/0",
                     "@type": "trov:TrustedResearchPerformance",
                     "rdfs:comment": "Execution of analysis script",
-                    "trov:wasConductedBy": { "@id": "https://trs.example.org/" },
+                    "trov:wasConductedBy": { "@id": "https://transparency-certified.github.io/trace-specification/example-trs/" },
                     "trov:startedAtTime": "2024-06-15T14:00:00Z",
                     "trov:endedAtTime":   "2024-06-15T14:25:00Z",
                     "trov:accessedArrangement": {
@@ -773,7 +779,7 @@ The following is a minimal but complete TRO declaration describing a data file a
                         {
                             "@id": "trp/0/attribute/0",
                             "@type": "trov:InternetIsolation",
-                            "trov:warrantedBy": { "@id": "https://trs.example.org/capability/internet-isolation" }
+                            "trov:warrantedBy": { "@id": "https://transparency-certified.github.io/trace-specification/example-trs/capability/internet-isolation" }
                         }
                     ]
                 }
