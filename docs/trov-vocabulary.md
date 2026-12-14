@@ -17,7 +17,6 @@ Term reference for the Transparent Research Object Vocabulary (TROV). Lists ever
 | [TRO Attribute Types](#predefined-values-tro-attribute-types) | Transparency claims about a TRO as a whole |
 | [Cardinality Constraints](#cardinality-constraints) | Required vs optional properties and their multiplicities |
 | [External Vocabularies](#external-vocabularies-used) | RDF, RDFS, and schema.org terms used alongside TROV |
-| [Known Limitations](#known-limitations) | Scope boundaries and open questions for 0.1 |
 | [Notes](#trov-vocab-notes) | JSON-LD context, design rationale, relationship to pre-release |
 
 For the conceptual background motivating this vocabulary, see the [TRACE Conceptual Model](conceptual-model.md). For the JSON-LD format used to express TRO declarations, see [TRO Declaration Format](tro-declaration-format.md). For the design rationale behind the JSON-LD format, see [TRO Declaration Design](tro-declaration-design.md).
@@ -95,7 +94,7 @@ TRO attribute ───[trov:warrantedBy]───→ TRP attribute ───[tr
 | `trov:TREAttribute` | Base class for attributes of a TRS, TRP, or TRO. |
 | `trov:TRSAttribute` | An attribute of a TRS. Subclass of `TREAttribute`. |
 | `trov:TRSCapability` | A declared ability of a TRS to enforce a specific transparency condition. Subclass of `TRSAttribute`. |
-| `trov:TRSPolicy` | A TRS-level assertion about a capability. Subclass of `TRSCapability`. Under redesign — see Known Limitations. |
+| `trov:TRSPolicy` | A TRS-level assertion about a capability. Subclass of `TRSCapability`. Under redesign. |
 | `trov:TRPAttribute` | A transparency claim about the conditions under which a specific TRP was conducted. Subclass of `TREAttribute`. |
 | `trov:TROAttribute` | A transparency claim about a TRO as a whole, warranted by TRS capabilities, directly or through attributes of its TRPs. Subclass of `TREAttribute`. |
 
@@ -173,51 +172,51 @@ TRO attribute ───[trov:warrantedBy]───→ TRP attribute ───[tr
 
 The following capability types are currently defined. This list is designed to grow as new transparency conditions are identified by the research community.
 
-### Capabilities Implemented by tro-utils / SIVACOR
-
-| Individual | Parent | Description |
+| Capability | Parent | Description |
 |------------|--------|-------------|
-| `trov:CanProvideInternetIsolation` | `TRSCapability` | The TRS can isolate computations from network access during a TRP. |
-| `trov:CanRecordInternetAccess` | `TRSCapability` | The TRS can record all network accesses made during a TRP. |
-
-### Additional Capabilities Under Discussion
-
-| Individual | Parent | Description |
-|------------|--------|-------------|
-| `trov:CanIsolateEnvironment` | `TRSCapability` | The TRS can prevent access to the host environment during a TRP (e.g., sandbox or container execution). |
+| `trov:CanProvideInternetIsolation` | `TRSCapability` | The TRS can prevent Internet access during a TRP. |
+| `trov:CanRecordInternetAccess` | `TRSCapability` | The TRS can record all Internet accesses made during a TRP. |
+| `trov:CanIsolateEnvironment` | `TRSCapability` | The TRS can prevent code from accessing anything on the host computer outside the environment it is run in. |
 | `trov:CanPreventAuthorIntervention` | `TRSCapability` | The TRS can prevent author intervention during a TRP (e.g., fully automated execution). |
-| `trov:CanExcludeInputs` | `TRSCapability` | The TRS can exclude input data from a TRO produced during a TRP. |
-| `trov:CanExcludeOutputs` | `TRSCapability` | The TRS can exclude output data from a TRO produced during a TRP. |
-| `trov:CanEnsureInputDataIncludedInTROPackage` | `TRSCapability` | The TRS can ensure all input data is included in the TRO package. |
-| `trov:CanRequireInputDataExistsBeforeRun` | `TRSCapability` | The TRS can require all input data exists prior to a TRP. |
-| `trov:CanRequireInputDataLocalBeforeRun` | `TRSCapability` | The TRS can require all input data is stored locally prior to a TRP. |
-| `trov:CanEnsureInputDataPersistsAfterRun` | `TRSCapability` | The TRS can ensure all input data persists after a TRP. |
-| `trov:CanEnsureOutputDataIncludedInTROPackage` | `TRSCapability` | The TRS can ensure all output data is included in the TRO package. |
-| `trov:CanEnsureCodeIncludedInTROPackage` | `TRSCapability` | The TRS can ensure all custom code is included in the TRO package. |
-| `trov:CanRecordSoftwareEnvironment` | `TRSCapability` | The TRS can record a full description of the software environment. |
-| `trov:CanDetectInternetAccess` | `TRSCapability` | The TRS can detect Internet access during a TRP. |
-| `trov:CanEnforceInternetIsolation` | `TRSCapability` | The TRS can enforce Internet isolation during a TRP. |
-| `trov:CanPreventUserInteractionDuringRun` | `TRSCapability` | The TRS can prevent user interaction during a TRP. |
-| `trov:CanEnforceCapabilitiesTechnically` | `TRSCapability` | The TRS can enforce all of its declared capabilities through technical means (as opposed to policy-based enforcement). |
+| `trov:CanExcludeInputs` | `TRSCapability` | The TRS can exclude input data from a TRO package. |
+| `trov:CanExcludeOutputs` | `TRSCapability` | The TRS can exclude outputs from a TRO package. |
+| `trov:CanEnsureInputDataIncludedInTROPackage` | `TRSCapability` | The TRS can ensure that the TRO package contains all input data used by the computations the TRO describes. |
+| `trov:CanRequireInputDataLocalBeforeRun` | `TRSCapability` | The TRS can require that all data used by a TRP is present on the TRS before the TRP starts. |
+| `trov:CanEnsureInputDataPersistsAfterRun` | `TRSCapability` | The TRS can keep all input data for the computations described by a TRO after they finish. |
+| `trov:CanEnsureOutputDataIncludedInTROPackage` | `TRSCapability` | The TRS can ensure that the TRO package contains all outputs of the computations the TRO describes. |
+| `trov:CanEnsureCodeIncludedInTROPackage` | `TRSCapability` | The TRS can ensure that the TRO package contains all code run by the computations the TRO describes, other than installed software. |
+| `trov:CanRecordSoftwareEnvironment` | `TRSCapability` | The TRS can record a full description of the software environment code is run in. |
+| `trov:CanEnforceCapabilitiesTechnically` | `TRSCapability` | The TRS can enforce all of its declared capabilities by software or system configuration. |
 
 ---
 
 (predefined-values-trp-attribute-types)=
 ## Predefined Values: TRP Attribute Types
 
-| Individual | Parent | Warranted By | Description |
-|------------|--------|-------------|-------------|
-| `trov:InternetIsolation` | `TRPAttribute` | `trov:CanProvideInternetIsolation` | The TRP was conducted without network access. |
-| `trov:InternetAccessRecording` | `TRPAttribute` | `trov:CanRecordInternetAccess` | All network accesses during the TRP were recorded. |
+| Attribute | Parent | Warranted By | Description |
+|-----------|--------|--------------|-------------|
+| `trov:InternetIsolation` | `TRPAttribute` | `trov:CanProvideInternetIsolation` | The TRP was conducted without Internet access. |
+| `trov:InternetAccessRecording` | `TRPAttribute` | `trov:CanRecordInternetAccess` | All Internet accesses during the TRP were recorded. |
+| `trov:EnvironmentIsolation` | `TRPAttribute` | `trov:CanIsolateEnvironment` | The code could not access anything on the host computer outside the environment it was run in. |
+| `trov:NonInteractiveExecution` | `TRPAttribute` | `trov:CanPreventAuthorIntervention` | The TRP was conducted without author intervention. |
+| `trov:RequiredInputDataLocalBeforeRun` | `TRPAttribute` | `trov:CanRequireInputDataLocalBeforeRun` | All data used by the TRP was present on the TRS before the TRP started. |
+| `trov:SoftwareEnvironmentRecorded` | `TRPAttribute` | `trov:CanRecordSoftwareEnvironment` | A full description of the software environment the code was run in was recorded. |
+| `trov:CapabilitiesTechnicallyEnforced` | `TRPAttribute` | `trov:CanEnforceCapabilitiesTechnically` | The conditions claimed for the TRP were enforced by software or system configuration. |
 
 ---
 
 (predefined-values-tro-attribute-types)=
 ## Predefined Values: TRO Attribute Types
 
-| Individual | Parent | Warranted By | Description |
-|------------|--------|-------------|-------------|
-| `trov:IncludesAllInputData` | `TROAttribute` | _(TRS capabilities or TRP attributes)_ | The TRO composition includes all input data employed in creating the TRO. |
+| Attribute | Parent | Warranted By | Description |
+|-----------|--------|--------------|-------------|
+| `trov:IdentifiesAllInputData` | `TROAttribute` | _(TRP attributes)_ | The TRO identifies all input data used by the computations it describes. |
+| `trov:InputDataPersistedAfterRun` | `TROAttribute` | `trov:CanEnsureInputDataPersistsAfterRun` | The TRS kept all input data for the computations described by the TRO after they finished. |
+| `trov:AllInputDataIncludedInTROPackage` | `TROAttribute` | `trov:CanEnsureInputDataIncludedInTROPackage` | The TRO package contains all input data used by the computations the TRO describes. |
+| `trov:OutputDataIncludedInTROPackage` | `TROAttribute` | `trov:CanEnsureOutputDataIncludedInTROPackage` | The TRO package contains all outputs of the computations the TRO describes. |
+| `trov:CodeIncludedInTROPackage` | `TROAttribute` | `trov:CanEnsureCodeIncludedInTROPackage` | The TRO package contains all code run by the computations the TRO describes, other than installed software. |
+| `trov:InputsExcluded` | `TROAttribute` | `trov:CanExcludeInputs` | Some input data used by the computations the TRO describes was excluded from the TRO package. |
+| `trov:OutputsExcluded` | `TROAttribute` | `trov:CanExcludeOutputs` | Some outputs of the computations the TRO describes were excluded from the TRO package. |
 
 ---
 
@@ -261,19 +260,6 @@ TROV uses terms from the following external vocabularies:
 
 ---
 
-(known-limitations)=
-## Known Limitations
-
-| Limitation | Disposition |
-|-----------|------------|
-| Only two TRP attribute types defined (`InternetIsolation`, `InternetAccessRecording`) | Acceptable for 0.1 — new types can be added without breaking changes |
-| Only one TRO attribute type defined (`IncludesAllInputData`) | Acceptable for 0.1 — same reasoning |
-| `trov:publicKey` optional — required for GPG, not needed for X.509/CMS | Resolved: see [TRO Packages — Signing identity and trust](tro-packages.md#signing-identity-and-trust) |
-| `TRSPolicy` / `trov:hasPolicy` defined but not wired up | Deferred to 0.2 |
-| `trov:TimeStampingAuthority` wraps an external concept (RFC 3161 TSA) | Acceptable for 0.1 — no standard RDF class exists; candidate for replacement if one emerges |
-
----
-
 (trov-vocab-notes)=
 ## Notes
 
@@ -293,7 +279,7 @@ TROV uses terms from the following external vocabularies:
 
 | Date | Change |
 |------|--------|
-| 2026-12-01 | Added `trov:signingMechanism`, `trov:hashKeyId` and the `hmac-sha256` hash algorithm. |
+| 2026-12-01 | Added `trov:signingMechanism`, `trov:hashKeyId` and the `hmac-sha256` hash algorithm. Replaced the predefined capabilities and attributes with 13 capabilities, 7 TRP attributes and 7 TRO attributes. Renamed `trov:IncludesAllInputData` to `trov:IdentifiesAllInputData`. |
 | 2026-04-08 | Added `ArrangementBinding` class, `trov:arrangement` and `trov:boundTo` properties. Updated ranges of `accessedArrangement`/`contributedToArrangement` to `ArrangementBinding`. |
 | 2026-03-26 | Added `trov:customTerm` property. Renamed "Named Individuals" to "Predefined Values". |
 | 2026-03-22 | Made `trov:publicKey` optional for X.509/CMS signing. Added `trov:createdWith` property. |

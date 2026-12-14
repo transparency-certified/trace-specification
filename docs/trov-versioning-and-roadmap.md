@@ -99,7 +99,7 @@ The snapshot is a self-contained page: term inventory, known issues, migration s
 
 **Post-1.0:** The same workflow continues. Minor versions are backwards-compatible (add-only), but `trov-vocabulary.md` is still snapshotted before each merge. This keeps every version visible side by side at the head of `main`, and lets someone receiving a TRO that references a specific TROV version look up what terms were available when that TRO was produced.
 
-Snapshots and namespace URIs serve different purposes. Namespace URIs track compatibility — all 1.x versions share a namespace because they are backwards-compatible. Snapshots track what terms each version defined. TRO declarations post-0.1 include an explicit vocabulary version property so consumers can determine the specific minor version without parsing the namespace URI.
+Snapshots and namespace URIs serve different purposes. Namespace URIs track compatibility — all 1.x versions share a namespace because they are backwards-compatible. Snapshots track what terms each version defined. TRO declarations include `trov:vocabularyVersion` so consumers can determine the specific minor version without parsing the namespace URI.
 
 ```
 2023/05/trov#   →  frozen snapshot (trov-prerelease.md)
@@ -154,7 +154,6 @@ trov/2#         →  1.x frozen, new namespace, living docs describe latest 2.x 
 **Expected capabilities (introduced incrementally in 0.x releases):**
 
 - Formal namespace resolution via w3id.org with content negotiation. HTML for browsers, Turtle and JSON-LD for RDF tools.
-- Published `@context` file at a stable URI for reference. We recommend that TRO declarations embed the context inline so they remain self-contained.
 - JSON Schema for basic validation of TRO declarations.
 - Full set of SHACL shapes for validating TRO declarations and TRS certificates.
 - Complete warrant chain validation (TRO attributes → TRP attributes → TRS capabilities) implemented in tooling.

@@ -500,7 +500,7 @@ TRO attributes are transparency claims about the TRO as a whole, warranted by at
 "trov:hasAttribute": [
     {
         "@id": "tro/attribute/0",
-        "@type": "trov:IncludesAllInputData",
+        "@type": "trov:IdentifiesAllInputData",
         "trov:warrantedBy": { "@id": "trp/0/attribute/0" }
     }
 ]
@@ -509,7 +509,7 @@ TRO attributes are transparency claims about the TRO as a whole, warranted by at
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `@id` | string | **Yes** | Identifier, conventionally a relative path like `"tro/attribute/0"`. |
-| `@type` | string | **Yes** | A TRO attribute type, e.g. `"trov:IncludesAllInputData"`. |
+| `@type` | string | **Yes** | A TRO attribute type, e.g. `"trov:IdentifiesAllInputData"`. |
 | `trov:warrantedBy` | object or array | **Yes** | Reference(s) to the TRS capability or performance attribute(s) that justify this claim. |
 
 See [TROV Vocabulary Reference — TRO Attribute Types](trov-vocabulary.md#predefined-values-tro-attribute-types) for the defined attribute types.
@@ -547,7 +547,7 @@ In this example, the TRO-level claim that all input data is included is warrante
 "trov:hasAttribute": [
     {
         "@id": "tro/attribute/0",
-        "@type": "trov:IncludesAllInputData",
+        "@type": "trov:IdentifiesAllInputData",
         "trov:warrantedBy": { "@id": "trp/0/attribute/0" }
     }
 ]
@@ -782,7 +782,7 @@ The following is a minimal but complete TRO declaration describing a data file a
             "trov:hasAttribute": [
                 {
                     "@id": "tro/attribute/0",
-                    "@type": "trov:IncludesAllInputData",
+                    "@type": "trov:IdentifiesAllInputData",
                     "trov:warrantedBy": { "@id": "trp/0/attribute/0" }
                 }
             ]
@@ -806,7 +806,7 @@ The following is a minimal but complete TRO declaration describing a data file a
 
 | Date | Change |
 |------|--------|
-| 2026-12-01 | Made `trov:signingMechanism` required. Required `trov:vocabularyVersion` to match the version in the `trov` prefix. Permitted the `hmac-sha256` hash algorithm. |
+| 2026-12-01 | Made `trov:signingMechanism` required. Required `trov:vocabularyVersion` to match the version in the `trov` prefix. Permitted the `hmac-sha256` hash algorithm. Renamed `trov:IncludesAllInputData` to `trov:IdentifiesAllInputData` in the examples. |
 | 2026-04-08 | Updated examples and field tables for ArrangementBinding. Fixed `schema:` prefix URI (trailing slash). |
 | 2026-03-26 | Added `trov:customTerm` to TRS section with example. |
 | 2026-03-22 | Made `trov:publicKey` optional for X.509/CMS signing. Added `trov:createdWith` to TRO root. |
