@@ -143,7 +143,7 @@ The table below describes each property in the example above: the type of its va
 | `@id` | string | **Yes** | Identifier for the TRO, conventionally the relative path `"tro"`. See [Identifier Conventions](#identifier-conventions). |
 | `@type` | string or array | **Yes** | Must be (or include) `"trov:TransparentResearchObject"`. |
 | `trov:vocabularyVersion` | string | **Yes** | The TROV vocabulary version this declaration conforms to, e.g. `"0.1"`, matching the version in the `trov` prefix. |
-| `schema:creator` | object | no | The person or organization that created this TRO declaration, given as an object rather than a string. |
+| `schema:creator` | object | no | An object describing the person or organization that created this TRO declaration. If the TRS is considered the creator, refer to its identifier, e.g. `{ "@id": "https://trs.example.org/" }`. |
 | `schema:name` | string or array | no | Short title for the TRO. |
 | `schema:description` | string or array | no | Human-readable description of the TRO. |
 | `schema:dateCreated` | string (ISO 8601) | no | When the TRO declaration was created: a date (`YYYY-MM-DD`) or a date-time (`YYYY-MM-DDThh:mm:ss`, with its time zone, optionally with fractional seconds). |
@@ -558,7 +558,7 @@ In this example, the TRO-level claim that all input data is included is warrante
 (identifier-conventions)=
 ## Identifier Conventions
 
-Every element of a TRO declaration that this page describes (the TRS and its capabilities, the TSA, the composition, its fingerprint and artifacts, the arrangements and their locations, the performances and their bindings, and the attributes) must be defined in the TRO declaration itself, and an `@id` referring to one must match an object defined there. Other `@id` values may name resources elsewhere.
+Every element of a TRO declaration that this page describes (the TRS and its capabilities, the TSA, the composition, its fingerprint and artifacts, the arrangements and their locations, the performances and their bindings, and the attributes) must be defined in the TRO declaration itself, exactly once. Anywhere else, it is referred to by an object holding only its `@id`, such as `{ "@id": "arrangement/0" }`, which must match the `@id` of its definition. Other `@id` values may name resources elsewhere.
 
 Most `@id` values referring to other elements of the TRO can be written as relative paths, such as `"arrangement/0"`, to which the declaration's `@base` is prefixed. A relative `@id` is one or more segments separated by `/`, each made of letters, digits, dots, hyphens and underscores, and beginning and ending with a letter or digit. Without an `@base` such paths stay relative, and a consumer reading the declaration as linked data must supply a base. The TRS and its capabilities are shared across TROs, so their `@id`s are full URLs.
 
@@ -632,6 +632,7 @@ The following is a minimal but complete TRO declaration describing a data file a
             "trov:vocabularyVersion": "0.1",
             "trov:signingMechanism": { "@id": "trov:GPGSigning" },
 
+            "schema:creator": { "@id": "https://transparency-certified.github.io/trace-specification/example-trs/" },
             "schema:name": "Example analysis TRO",
             "schema:description": "TRO from an analysis reading a data file and a script, producing one output",
             "schema:dateCreated": "2024-06-15T14:30:00Z",
