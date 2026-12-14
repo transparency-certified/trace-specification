@@ -89,7 +89,7 @@ All four prefixes above are usually present and represent the following vocabula
 
 The mandatory parts of a TRO declaration depend only on TROV and the foundational `rdf:` and `rdfs:` namespaces. The `schema:` prefix is a convenience for common metadata; it may be omitted if no `schema:` properties are used, and no TRACE-compliant tool may reject a TRO declaration for missing `schema:` properties. Conversely, consumers of TROs are free to ignore properties and types from vocabularies other than TROV, `rdf:` and `rdfs:`, such as `schema:`.
 
-The `@context` also generally carries an `@base`. The `@base` is a URL that is prefixed to every relative `@id` in the declaration to make it a full URL; see [Identifier Conventions](#identifier-conventions). It must use `http` or `https` and end in `/`, and it must not contain a user name, a password, `?` or `#`. The segments of its path must follow the same rule as the segments of a relative `@id`.
+The `@context` may also carry an `@base`, and must carry one if each relative `@id` is to have the same full URL whenever the TRO is read into software. The `@base` is a URL that is prefixed to every relative `@id` in the declaration to make it a full URL; see [Identifier Conventions](#identifier-conventions). It must use `http` or `https` and end in `/`, and it must not contain a user name, a password, `?` or `#`. The segments of its path must follow the same rule as the segments of a relative `@id`.
 
 ```json
 "@context": {
