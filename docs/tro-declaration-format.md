@@ -89,7 +89,7 @@ All four prefixes above are usually present and represent the following vocabula
 
 The mandatory parts of a TRO declaration depend only on TROV and the foundational `rdf:` and `rdfs:` namespaces. The `schema:` prefix is a convenience for common metadata; it may be omitted if no `schema:` properties are used, and no TRACE-compliant tool may reject a TRO declaration for missing `schema:` properties. Conversely, consumers of TROs are free to ignore properties and types from vocabularies other than TROV, `rdf:` and `rdfs:`, such as `schema:`.
 
-The `@context` also generally carries an `@base`, a URL prefixed to every relative `@id` in the declaration; see [Identifier Conventions](#identifier-conventions).
+The `@context` also generally carries an `@base`. The `@base` is a URL that is prefixed to every relative `@id` in the declaration to make it a full URL; see [Identifier Conventions](#identifier-conventions). It must use `http` or `https` and end in `/`, and it must not contain a user name, a password, `?` or `#`. The segments of its path must follow the same rule as the segments of a relative `@id`.
 
 ```json
 "@context": {
@@ -146,7 +146,7 @@ The table below describes each property in the example above: the type of its va
 | `schema:creator` | object | no | The person or organization that created this TRO declaration, given as an object rather than a string. |
 | `schema:name` | string or array | no | Short title for the TRO. |
 | `schema:description` | string or array | no | Human-readable description of the TRO. |
-| `schema:dateCreated` | string (ISO 8601) | no | When the TRO declaration was created: a date or a date-time. |
+| `schema:dateCreated` | string (ISO 8601) | no | When the TRO declaration was created: a date (`YYYY-MM-DD`) or a date-time (`YYYY-MM-DDThh:mm:ss`, with its time zone, optionally with fractional seconds). |
 | `trov:signingMechanism` | object | **Yes** | A reference to the mechanism employed to sign the TRO declaration, currently either `trov:GPGSigning` or `trov:X509CMSSigning`. See [Signing and Timestamping](#signing-and-timestamping). |
 | `trov:wasAssembledBy` | object | **Yes** | The TRS that produced and signed this TRO. |
 | `trov:wasTimestampedBy` | object | no | The timestamping authority (TSA) that timestamped the signature on the TRO declaration. |
@@ -308,7 +308,7 @@ The composition is the complete set of artifacts described by the TRO. Each arti
 |-------|------|----------|-------------|
 | `@id` | string | **Yes** | Identifier, conventionally a relative path like `"composition/1/artifact/0"`. Referenced by artifact locations. |
 | `@type` | string or array | **Yes** | Must be (or include) `"trov:ResearchArtifact"`. |
-| `trov:hash` | object or array | **Yes** | One or more hashes of the artifact's content. Each object contains `trov:hashAlgorithm` (e.g. `"sha256"`) and `trov:hashValue`. The algorithms currently permitted are `"sha256"`, `"sha384"`, `"sha512"`, `"sha3-256"`, `"sha3-384"`, `"sha3-512"`, `"blake2b"`, `"blake2s"`, `"blake3"` and `"hmac-sha256"`. Hash values must be lowercase hexadecimal. |
+| `trov:hash` | object or array | **Yes** | One or more hashes of the artifact's content. Each object contains `trov:hashAlgorithm` (e.g. `"sha256"`) and `trov:hashValue`. The algorithms currently permitted, with the number of hexadecimal digits each produces in parentheses, are `"sha256"` (64), `"sha384"` (96), `"sha512"` (128), `"sha3-256"` (64), `"sha3-384"` (96), `"sha3-512"` (128), `"blake2b"` (128), `"blake2s"` (64), `"blake3"` (64) and `"hmac-sha256"` (64). Hash values must be lowercase hexadecimal of that length. |
 | `trov:mimeType` | string | no | MIME type of the artifact, without parameters (e.g. `"text/plain"`, `"application/pdf"`, not `"text/plain; charset=utf-8"`). |
 
 #### Computing the Composition Fingerprint
@@ -463,8 +463,8 @@ A performance records a supervised unit of work, typically a computation execute
 | `@type` | string | **Yes** | Must be `"trov:TrustedResearchPerformance"`. |
 | `rdfs:comment` | string | no | Human-readable description. |
 | `trov:wasConductedBy` | object | **Yes** | Reference to the TRS, e.g. `{ "@id": "https://trs.example.org/" }`. |
-| `trov:startedAtTime` | string (ISO 8601) | no | When the performance began, with its time zone (e.g. `Z` or `-08:00`). |
-| `trov:endedAtTime` | string (ISO 8601) | no | When the performance ended, with its time zone. |
+| `trov:startedAtTime` | string (ISO 8601) | no | When the performance began, as `YYYY-MM-DDThh:mm:ss`, with its time zone (`Z` or `±hh:mm`, e.g. `-08:00`), optionally with fractional seconds. |
+| `trov:endedAtTime` | string (ISO 8601) | no | When the performance ended, in the same form. |
 | `trov:accessedArrangement` | object or array | no | `ArrangementBinding`(s) for input arrangement(s). Each binding references an arrangement via `trov:arrangement` and optionally specifies a path via `trov:boundTo`. |
 | `trov:contributedToArrangement` | object or array | no | `ArrangementBinding`(s) for output arrangement(s). Each binding references an arrangement via `trov:arrangement` and optionally specifies a path via `trov:boundTo`. |
 | `trov:hasPerformanceAttribute` | array | no | Zero or more performance attribute objects. |
@@ -560,7 +560,7 @@ In this example, the TRO-level claim that all input data is included is warrante
 
 Every element of a TRO declaration that this page describes (the TRS and its capabilities, the TSA, the composition, its fingerprint and artifacts, the arrangements and their locations, the performances and their bindings, and the attributes) must be defined in the TRO declaration itself, and an `@id` referring to one must match an object defined there. Other `@id` values may name resources elsewhere.
 
-Most `@id` values referring to other elements of the TRO can be written as relative paths, such as `"arrangement/0"`, to which the declaration's `@base` is prefixed. Without an `@base` such paths stay relative, and a consumer reading the declaration as linked data must supply a base. The TRS and its capabilities are shared across TROs, so their `@id`s are full URLs.
+Most `@id` values referring to other elements of the TRO can be written as relative paths, such as `"arrangement/0"`, to which the declaration's `@base` is prefixed. A relative `@id` is one or more segments separated by `/`, each made of letters, digits, dots, hyphens and underscores, and beginning and ending with a letter or digit. Without an `@base` such paths stay relative, and a consumer reading the declaration as linked data must supply a base. The TRS and its capabilities are shared across TROs, so their `@id`s are full URLs.
 
 With an `@base` of `https://trs.example.org/tro/3f2a9c/`, the identifiers used in this page's examples become:
 

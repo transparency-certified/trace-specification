@@ -94,8 +94,10 @@ TRO attribute ───[trov:warrantedBy]───→ TRP attribute ───[tr
 | `trov:TREAttribute` | Base class for attributes of a TRS, TRP, or TRO. |
 | `trov:TRSAttribute` | An attribute of a TRS. Subclass of `TREAttribute`. |
 | `trov:TRSCapability` | A declared ability of a TRS to enforce a specific transparency condition. Subclass of `TRSAttribute`. |
+| `trov:TRSCapabilityType` | The superclass of custom capability types, declared with `trov:customTerm`. Subclass of `TRSCapability`. |
 | `trov:TRSPolicy` | A TRS-level assertion about a capability. Subclass of `TRSCapability`. Under redesign. |
 | `trov:TRPAttribute` | A transparency claim about the conditions under which a specific TRP was conducted. Subclass of `TREAttribute`. |
+| `trov:TRPAttributeType` | The superclass of custom TRP attribute types, declared with `trov:customTerm`. Subclass of `TRPAttribute`. |
 | `trov:TROAttribute` | A transparency claim about a TRO as a whole, warranted by TRS capabilities, directly or through attributes of its TRPs. Subclass of `TREAttribute`. |
 
 ---
@@ -123,7 +125,7 @@ TRO attribute ───[trov:warrantedBy]───→ TRP attribute ───[tr
 |----------|--------|-------|-------------|
 | `trov:hasCapability` | `TrustedResearchSystem` | `TRSCapability` | Links a TRS to a capability it declares. |
 | `trov:publicKey` | `TrustedResearchSystem` | Literal | The TRS's public key (optional). Required for GPG signing (binds the key to the signed declaration content). Not needed for X.509/CMS (the certificate chain is in the `.p7s` file). |
-| `trov:customTerm` | `TrustedResearchSystem` | Resource | Declares a custom term that extends a TROV class. Each value is a resource with an `rdfs:subClassOf` triple connecting it to the TROV class it extends. See [TROV Extension Guide](trov-extension-guide.md#declaring-custom-types-in-the-declaration). |
+| `trov:customTerm` | `TrustedResearchSystem` | Resource | Declares a custom term that extends a TROV class. Each value is a resource with an `rdfs:subClassOf` triple connecting it to `trov:TRSCapabilityType` (for a capability) or `trov:TRPAttributeType` (for a performance attribute). See [TROV Extension Guide](trov-extension-guide.md#declaring-custom-types-in-the-declaration). |
 
 ### TRP Properties
 
@@ -135,8 +137,8 @@ TRO attribute ───[trov:warrantedBy]───→ TRP attribute ───[tr
 | `trov:arrangement` | `ArrangementBinding` | `ArtifactArrangement` | Links a binding to the arrangement it binds. |
 | `trov:boundTo` | `ArrangementBinding` | Literal (string) | Where the arrangement was accessible to the TRP (optional). Relative paths in the arrangement resolve against this. |
 | `trov:hasPerformanceAttribute` | `TrustedResearchPerformance` | `TRPAttribute` | Links a TRP to a transparency attribute claimed for it. |
-| `trov:startedAtTime` | `TrustedResearchPerformance` | Literal (ISO 8601 string) | When the performance began, including the time zone. |
-| `trov:endedAtTime` | `TrustedResearchPerformance` | Literal (ISO 8601 string) | When the performance ended, including the time zone. |
+| `trov:startedAtTime` | `TrustedResearchPerformance` | Literal (ISO 8601 string) | When the performance began, in the form given in the [TRO Declaration Format](tro-declaration-format.md). |
+| `trov:endedAtTime` | `TrustedResearchPerformance` | Literal (ISO 8601 string) | When the performance ended, in the form given in the [TRO Declaration Format](tro-declaration-format.md). |
 
 ### Composition and Artifact Properties
 
@@ -145,7 +147,7 @@ TRO attribute ───[trov:warrantedBy]───→ TRP attribute ───[tr
 | `trov:hasArtifact` | `ArtifactComposition` | `ResearchArtifact` | Links a composition to an artifact it contains. |
 | `trov:hasFingerprint` | `ArtifactComposition` | `CompositionFingerprint` | Links a composition to its fingerprint. |
 | `trov:hash` | `ResearchArtifact` or `CompositionFingerprint` | Object or array of objects | One or more hashes of an artifact's contents or of a composition's sorted artifact hash values. Each object contains `trov:hashAlgorithm` and `trov:hashValue`. |
-| `trov:hashAlgorithm` | — | Literal (string) | The algorithm used to compute the hash (e.g. `"sha256"`). The algorithms currently permitted are `"sha256"`, `"sha384"`, `"sha512"`, `"sha3-256"`, `"sha3-384"`, `"sha3-512"`, `"blake2b"`, `"blake2s"`, `"blake3"` and `"hmac-sha256"`. |
+| `trov:hashAlgorithm` | — | Literal (string) | The algorithm used to compute the hash (e.g. `"sha256"`). The algorithms currently permitted, with the number of hexadecimal digits each produces in parentheses, are `"sha256"` (64), `"sha384"` (96), `"sha512"` (128), `"sha3-256"` (64), `"sha3-384"` (96), `"sha3-512"` (128), `"blake2b"` (128), `"blake2s"` (64), `"blake3"` (64) and `"hmac-sha256"` (64). |
 | `trov:hashValue` | — | Literal (string) | The computed hash value, in lowercase hexadecimal. |
 | `trov:hashKeyId` | — | Literal (string) | A name for the secret key used to compute a keyed hash. Currently permitted only when the `trov:hashAlgorithm` is `"hmac-sha256"`. |
 | `trov:mimeType` | `ResearchArtifact` | Literal (string) | The MIME type of an artifact, without parameters (e.g. `"text/csv"`). |
