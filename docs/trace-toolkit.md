@@ -8,7 +8,7 @@ specification.
 [tro-utils](https://github.com/transparency-certified/tro-utils)
 is a Python package that provides utilities for working with
 transparent Research Objects (TROs). It is designed to be used in conjunction with the
-[TRO specification](./specifications/tro/0.1/index.md). The package includes following functions:
+[TRO Declaration Format](./tro-declaration-format.md). The package includes following functions:
   
 
 * `verify` - Verify the integrity of a TRO (i.e. it was signed and timestamped
