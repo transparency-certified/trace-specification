@@ -410,7 +410,7 @@ Each arrangement contains **artifact locations** — records that place a specif
 | `@id` | string | **Yes** | Identifier, conventionally a relative path like `"arrangement/0/location/0"`. |
 | `@type` | string | **Yes** | Must be `"trov:ArtifactLocation"`. |
 | `trov:artifact` | object | **Yes** | Reference to an artifact in the composition, e.g. `{ "@id": "composition/1/artifact/0" }`. |
-| `trov:path` | string | **Yes** | The resource path (file path, URI, or other locator) for this artifact within this arrangement. |
+| `trov:path` | string | **Yes** | The path of the file from the perspective of the processes run as part of a TRP. Where such a path includes a symbolic link, the TRS should use the path by which the processes access that file. |
 
 > **Key concept:** The same artifact (same `@id` and content hash) can appear in multiple arrangements at different or identical paths. Conversely, when a file at a particular path has different content in different arrangements, each version is a distinct artifact in the composition.
 
@@ -476,7 +476,7 @@ A performance records a supervised unit of work, typically a computation execute
 | `@id` | string | **Yes** | Identifier, conventionally a relative path like `"trp/0/binding/0"`. |
 | `@type` | string | **Yes** | Must be `"trov:ArrangementBinding"`. |
 | `trov:arrangement` | object | **Yes** | Reference to the arrangement, e.g. `{ "@id": "arrangement/0" }`. |
-| `trov:boundTo` | string | no | Path where the arrangement was accessible to the TRP during execution. |
+| `trov:boundTo` | string | no | The absolute path against which the arrangement's relative `trov:path` values are resolved. Absolute `trov:path` values are not affected. |
 
 **Performance attribute** fields:
 
