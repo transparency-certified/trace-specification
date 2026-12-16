@@ -1,6 +1,6 @@
 # TRO Packages
 <span class="draft-badge">
-  TROV 0.1 DRAFT</span>
+  TROV 0.2 DRAFT</span>
 
 *This document is a draft and subject to revision.
 Please [submit feedback or report issues](https://github.com/transparency-certified/trace-specification/issues/new?title=tro-packages.md:%20).*

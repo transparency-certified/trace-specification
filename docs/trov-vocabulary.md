@@ -1,6 +1,6 @@
 # TROV Vocabulary Reference
 <span class="draft-badge">
-  TROV 0.1 DRAFT</span>
+  TROV 0.2 DRAFT</span>
 
 *This document is a draft and subject to revision.
 Please [submit feedback or report issues](https://github.com/transparency-certified/trace-specification/issues/new?title=trov-vocabulary.md:%20).*
@@ -28,12 +28,12 @@ For the conceptual background motivating this vocabulary, see the [TRACE Concept
 
 | | |
 |---|---|
-| **Namespace** | `https://w3id.org/trace/trov/0.1#` |
+| **Namespace** | `https://w3id.org/trace/trov/0.2#` |
 | **Prefix** | `trov:` |
-| **Version** | 0.1 (Draft) |
+| **Version** | 0.2 (Draft) |
 | **License** | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | **Publisher** | [TRACE Project](https://transparency-certified.github.io/) |
-| **Status** | Namespace URI does not yet resolve — see [Versioning Strategy and Roadmap](trov-versioning-and-roadmap.md) for the resolution plan. |
+| **Status** | Draft. See [Version Lifecycle](trov-versioning-and-roadmap.md#version-lifecycle). |
 
 ---
 
@@ -109,7 +109,7 @@ TRO attribute ───[trov:warrantedBy]───→ TRP attribute ───[tr
 
 | Property | Domain | Range | Description |
 |----------|--------|-------|-------------|
-| `trov:vocabularyVersion` | `TransparentResearchObject` | Literal (string) | The TROV vocabulary version this declaration conforms to (e.g. `"0.1"`), matching the version in the `trov` prefix. |
+| `trov:vocabularyVersion` | `TransparentResearchObject` | Literal (string) | The TROV vocabulary version this declaration conforms to (e.g. `"0.2"`), matching the version in the `trov` prefix. |
 | `trov:wasAssembledBy` | `TransparentResearchObject` | `TrustedResearchSystem` | Links a TRO to the TRS that produced and signed it. |
 | `trov:signingMechanism` | `TransparentResearchObject` | `trov:GPGSigning` or `trov:X509CMSSigning` | The mechanism employed to sign the TRO declaration. |
 | `trov:createdWith` | `TransparentResearchObject` | `schema:SoftwareApplication` | The software that generated this TRO declaration (optional). |
@@ -265,7 +265,7 @@ TROV uses terms from the following external vocabularies:
 (trov-vocab-notes)=
 ## Notes
 
-**Namespace.** The 0.1 namespace is `https://w3id.org/trace/trov/0.1#`; the pre-release namespace `https://w3id.org/trace/2023/05/trov#` is retired. See [Pre-Release Vocabulary Reference](trov-prerelease.md) for migration guidance.
+**Namespace.** The 0.2 namespace is `https://w3id.org/trace/trov/0.2#`. TROV 0.1 uses `https://w3id.org/trace/trov/0.1#`, and pre-release implementations used `https://w3id.org/trace/2023/05/trov#`; see [Pre-Release Vocabulary Reference](trov-prerelease.md).
 
 **Extensibility.** The capability and attribute type lists are designed to be extended. New TRS capability types and corresponding performance/TRO attribute types can be added as new transparency conditions are identified. Existing TRS certificates and TRO declarations remain valid when new types are introduced.
 
@@ -281,6 +281,7 @@ TROV uses terms from the following external vocabularies:
 
 | Date | Change |
 |------|--------|
+| 2026-12-15 | Renumbered as TROV 0.2. |
 | 2026-12-13 | Added `trov:signingMechanism`, `trov:hashKeyId` and the `hmac-sha256` hash algorithm. Replaced the predefined capabilities and attributes with 13 capabilities, 7 TRP attributes and 7 TRO attributes. Renamed `trov:IncludesAllInputData` to `trov:IdentifiesAllInputData`. Added `trov:TRSCapabilityType` and `trov:TRPAttributeType`, and stated the length of each hash algorithm's values. |
 | 2026-04-08 | Added `ArrangementBinding` class, `trov:arrangement` and `trov:boundTo` properties. Updated ranges of `accessedArrangement`/`contributedToArrangement` to `ArrangementBinding`. |
 | 2026-03-26 | Added `trov:customTerm` property. Renamed "Named Individuals" to "Predefined Values". |

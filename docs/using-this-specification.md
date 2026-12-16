@@ -1,6 +1,6 @@
 # Using This Specification
 <span class="draft-badge">
-  TROV 0.1 DRAFT</span>
+  TROV 0.2 DRAFT</span>
 
 *This document is a draft and subject to revision.
 Please [submit feedback or report issues](https://github.com/transparency-certified/trace-specification/issues/new?title=using-this-specification.md:%20).*
@@ -20,8 +20,8 @@ How you use this Specification depends on what you are doing. Find your case bel
 (sources-and-their-authority)=
 ## Sources and their authority
 
-[tro-checks](https://github.com/transparency-certified/tro-checks) is the practical authority on what TRACE requires of a TRO declaration, because it can be precise and exhaustive in a way natural language cannot. This Specification describes what tro-checks enforces, and why. Until TROV 0.1 is released, it is a working draft and can be out of date or wrong in places; where it disagrees with tro-checks, follow tro-checks, using the version that matches the text you are reading: `trace-main` for the development version, or the version named for a released Specification.
+[tro-checks](https://github.com/transparency-certified/tro-checks) is the practical authority on what TRACE requires of a TRO declaration, because it can be precise and exhaustive in a way natural language cannot. This Specification describes what tro-checks enforces, and why. Until TROV 0.2 is released, it is a working draft and can be out of date or wrong in places; where it disagrees with tro-checks, follow tro-checks, using the version that matches the text you are reading: `trace-main` for the development version, or the version named for a released Specification.
 
-For development versions of TROV, [`trov.ttl`](https://github.com/transparency-certified/trov/blob/main/0.1/trov.ttl) can be expected to be an incomplete enumeration of TROV terms: a term missing from it may still be valid. Moreover, for development and release versions alike, you can never depend on it alone to learn how to use TROV. It defines terms, not how a TRO declaration uses them.
+For development versions of TROV, [`trov.ttl`](https://github.com/transparency-certified/trov/blob/main/0.2/trov.ttl) can be expected to be an incomplete enumeration of TROV terms: a term missing from it may still be valid. Moreover, for development and release versions alike, you can never depend on it alone to learn how to use TROV. It defines terms, not how a TRO declaration uses them.
 
 Each release of TROV will come with a version of tro-checks, this Specification and `trov.ttl` that agree with one another.

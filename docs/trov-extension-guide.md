@@ -1,6 +1,6 @@
 # TROV Extension Guide
 <span class="draft-badge">
-  TROV 0.1 DRAFT</span>
+  TROV 0.2 DRAFT</span>
 
 *This document is a draft and subject to revision.
 Please [submit feedback or report issues](https://github.com/transparency-certified/trace-specification/issues/new?title=trov-extension-guide.md:%20).*
@@ -37,7 +37,7 @@ The `@context` block in a TRO declaration maps prefixes to namespace URIs. Add y
 "@context": {
     "rdf":    "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "rdfs":   "http://www.w3.org/2000/01/rdf-schema#",
-    "trov":   "https://w3id.org/trace/trov/0.1#",
+    "trov":   "https://w3id.org/trace/trov/0.2#",
     "schema": "https://schema.org/",
     "mytrs":  "https://example.org/mytrs#",
     "@base":  "https://example.org/tro/3f2a9c/"
@@ -136,7 +136,7 @@ Once declared, custom types are used exactly like the predefined ones, and take 
 
 ```json
 "@context": {
-    "trov":  "https://w3id.org/trace/trov/0.1#",
+    "trov":  "https://w3id.org/trace/trov/0.2#",
     "rdfs":  "http://www.w3.org/2000/01/rdf-schema#",
     "mytrs": "https://example.org/mytrs#"
 },

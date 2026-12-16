@@ -1,6 +1,6 @@
 # TRO Declaration Format
 <span class="draft-badge">
-  TROV 0.1 DRAFT</span>
+  TROV 0.2 DRAFT</span>
 
 *This document is a draft and subject to revision.
 Please [submit feedback or report issues](https://github.com/transparency-certified/trace-specification/issues/new?title=tro-declaration-format.md:%20).*
@@ -70,7 +70,7 @@ The `@context` declares the namespace prefixes that the declaration's names use:
 "@context": {
     "rdf":    "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "rdfs":   "http://www.w3.org/2000/01/rdf-schema#",
-    "trov":   "https://w3id.org/trace/trov/0.1#",
+    "trov":   "https://w3id.org/trace/trov/0.2#",
     "schema": "https://schema.org/",
     .
     .
@@ -84,7 +84,7 @@ All four prefixes above are usually present and represent the following vocabula
 |--------|-----------|---------|
 | `rdf:` | `http://www.w3.org/1999/02/22-rdf-syntax-ns#` | RDF type system |
 | `rdfs:` | `http://www.w3.org/2000/01/rdf-schema#` | Labels and comments |
-| `trov:` | `https://w3id.org/trace/trov/0.1#` | All TROV terms |
+| `trov:` | `https://w3id.org/trace/trov/0.2#` | All TROV terms |
 | `schema:` | `https://schema.org/` | Standard metadata (name, description, dates) |
 
 The mandatory parts of a TRO declaration depend only on TROV and the foundational `rdf:` and `rdfs:` namespaces. The `schema:` prefix is a convenience for common metadata; it may be omitted if no `schema:` properties are used, and no TRACE-compliant tool may reject a TRO declaration for missing `schema:` properties. Conversely, consumers of TROs are free to ignore properties and types from vocabularies other than TROV, `rdf:` and `rdfs:`, such as `schema:`.
@@ -118,7 +118,7 @@ Example TRO properties:
     "@id": "tro",
     "@type": "trov:TransparentResearchObject",
 
-    "trov:vocabularyVersion": "0.1",
+    "trov:vocabularyVersion": "0.2",
     "trov:signingMechanism": { "@id": "trov:GPGSigning" },
 
     "schema:creator":     { "@id": "https://trs.example.org/" },
@@ -142,7 +142,7 @@ The table below describes each property in the example above: the type of its va
 |-------|------|----------|-------------|
 | `@id` | string | **Yes** | Identifier for the TRO, conventionally the relative path `"tro"`. See [Identifier Conventions](#identifier-conventions). |
 | `@type` | string or array | **Yes** | Must be (or include) `"trov:TransparentResearchObject"`. |
-| `trov:vocabularyVersion` | string | **Yes** | The TROV vocabulary version this declaration conforms to, e.g. `"0.1"`, matching the version in the `trov` prefix. |
+| `trov:vocabularyVersion` | string | **Yes** | The TROV vocabulary version this declaration conforms to, e.g. `"0.2"`, matching the version in the `trov` prefix. |
 | `schema:creator` | object | no | An object describing the person or organization that created this TRO declaration. If the TRS is considered the creator, refer to its identifier, e.g. `{ "@id": "https://trs.example.org/" }`. |
 | `schema:name` | string or array | no | Short title for the TRO. |
 | `schema:description` | string or array | no | Human-readable description of the TRO. |
@@ -620,7 +620,7 @@ The following is a minimal but complete TRO declaration describing a data file a
     "@context": {
         "rdf":    "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
         "rdfs":   "http://www.w3.org/2000/01/rdf-schema#",
-        "trov":   "https://w3id.org/trace/trov/0.1#",
+        "trov":   "https://w3id.org/trace/trov/0.2#",
         "schema": "https://schema.org/",
         "@base":  "https://transparency-certified.github.io/trace-specification/example-trs/tro/3f2a9c/"
     },
@@ -629,7 +629,7 @@ The following is a minimal but complete TRO declaration describing a data file a
             "@id": "tro",
             "@type": "trov:TransparentResearchObject",
 
-            "trov:vocabularyVersion": "0.1",
+            "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": { "@id": "trov:GPGSigning" },
 
             "schema:creator": { "@id": "https://transparency-certified.github.io/trace-specification/example-trs/" },
@@ -805,7 +805,7 @@ The following is a minimal but complete TRO declaration describing a data file a
 
 **Note 1: JSON-LD as JSON.** A TRO declaration is valid JSON. Producers can build it with any JSON library, no RDF tooling required. The `@context`, `@id`, `@type`, and `@graph` keys are the only JSON-LD-specific syntax. Everything else is standard JSON objects, arrays, and strings.
 
-**Note 2: Why `@graph` is an array.** In 0.1, the `@graph` array contains a single object, so the array wrapper may look redundant. It is kept for two reasons: it provides future flexibility for bundling additional top-level objects (e.g. supplementary hash/algorithm pairs for artifacts, or a standalone TRS profile) without changing the core JSON Schema for the TRO itself, and it matches the default output of common JSON-LD writer libraries.
+**Note 2: Why `@graph` is an array.** The `@graph` array often contains a single object, so the array wrapper may look redundant. It is kept for two reasons: it provides future flexibility for bundling additional top-level objects (e.g. supplementary hash/algorithm pairs for artifacts, or a standalone TRS profile) without changing the core JSON Schema for the TRO itself, and it matches the default output of common JSON-LD writer libraries.
 
 ---
 
@@ -813,6 +813,7 @@ The following is a minimal but complete TRO declaration describing a data file a
 
 | Date | Change |
 |------|--------|
+| 2026-12-15 | Renumbered as TROV 0.2. Clarified handling of symbolic links. |
 | 2026-12-13 | Made `trov:signingMechanism` required. Required `trov:vocabularyVersion` to match the version in the `trov` prefix. Permitted the `hmac-sha256` hash algorithm. Renamed `trov:IncludesAllInputData` to `trov:IdentifiesAllInputData` in the examples. Stated the required forms of times, relative `@id`s, hash values and the `@base`. |
 | 2026-04-08 | Updated examples and field tables for ArrangementBinding. Fixed `schema:` prefix URI (trailing slash). |
 | 2026-03-26 | Added `trov:customTerm` to TRS section with example. |

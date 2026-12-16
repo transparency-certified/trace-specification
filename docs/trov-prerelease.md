@@ -5,7 +5,7 @@
 *This document is a draft and subject to revision.
 Please [submit feedback or report issues](https://github.com/transparency-certified/trace-specification/issues/new?title=trov-prerelease.md:%20).*
 
-Frozen snapshot of the pre-release vocabulary used by early TRACE implementations. Lists only the terms actually produced by the pre-release implementations, with term changes and migration guidance for TROV 0.1.
+Frozen snapshot of the pre-release vocabulary used by early TRACE implementations. Lists only the terms actually produced by the pre-release implementations, with term changes and migration guidance for TROV 0.2.
 
 | Document Section | Description |
 |---------|-------------|
@@ -16,24 +16,21 @@ Frozen snapshot of the pre-release vocabulary used by early TRACE implementation
 | [TRS Capabilities](#trs-capability-types) | Capability types produced by pre-release implementations |
 | [TRP Attributes](#trp-attribute-types) | Attribute types and their warrant links |
 | [External Vocabularies](#prerelease-external-vocabularies-used) | RDF, RDFS, and schema.org terms used alongside TROV |
-| [Term Changes in TROV 0.1](#term-changes-in-trov-01) | Term renames |
-| [Migration](#migration-to-trov-01) | Steps to convert pre-release declarations to 0.1 |
+| [Term Changes in TROV 0.2](#term-changes-in-trov-02) | Term renames |
+| [Migration](#migration-to-trov-02) | Steps to convert pre-release declarations to 0.2 |
 
 (prerelease-vocabulary-metadata)=
 ## Vocabulary Metadata
 
 - Namespace: `https://w3id.org/trace/2023/05/trov#`
 - Prefix: `trov:`
-- Status: **Retired.** This is a frozen snapshot of the pre-release vocabulary used by early TRACE implementations. It is superseded by [TROV 0.1](trov-vocabulary.md).
-
-> **Migration notice.** The `2023/05` namespace was used during early development by pre-release TRACE implementations. TRO declarations created with this namespace remain valid documents but are not guaranteed to conform to TROV 0.1 without conversion. New implementations should use TROV 0.1 (`https://w3id.org/trace/trov/0.1#`). See the [Versioning Strategy and Roadmap](trov-versioning-and-roadmap.md) for details.
 
 ---
 
 (scope)=
 ## Scope
 
-This document records only the terms actually used by the pre-release implementations. Terms previously defined in the ontology file (`trov.ttl`) or in hand-written examples but not produced by early implementations are not listed here. For the full vocabulary including additional capability types and attribute types, see [TROV 0.1](trov-vocabulary.md).
+This document records only the terms actually used by the pre-release implementations. Terms previously defined in the ontology file (`trov.ttl`) or in hand-written examples but not produced by early implementations are not listed here. For the full vocabulary including additional capability types and attribute types, see [TROV 0.2](trov-vocabulary.md).
 
 ---
 
@@ -160,10 +157,10 @@ The `schema:` terms appear on the TRO root node and on the TRS node.
 
 ---
 
-(term-changes-in-trov-01)=
-## Term Changes in TROV 0.1
+(term-changes-in-trov-02)=
+## Term Changes in TROV 0.2
 
-| Pre-release | TROV 0.1 |
+| Pre-release | TROV 0.2 |
 |-------------|----------|
 | `trov:ArtifactLocus` | `trov:ArtifactLocation` |
 | `trov:hasLocus` | `trov:hasArtifactLocation` |
@@ -173,18 +170,18 @@ The `schema:` terms appear on the TRO root node and on the TRS node.
 
 ---
 
-(migration-to-trov-01)=
-## Migration to TROV 0.1
+(migration-to-trov-02)=
+## Migration to TROV 0.2
 
-If your TRS writes pre-release TRO declarations, make the following changes so that it writes declarations conforming to TROV 0.1. These steps may be revised as 0.1 is finalized.
+If your TRS writes pre-release TRO declarations, make the following changes so that it writes declarations conforming to TROV 0.2. These steps may be revised as 0.2 is finalized.
 
-1. **Update the namespace URI** in the `@context` block from `https://w3id.org/trace/2023/05/trov#` to `https://w3id.org/trace/trov/0.1#`.
+1. **Update the namespace URI** in the `@context` block from `https://w3id.org/trace/2023/05/trov#` to `https://w3id.org/trace/trov/0.2#`.
 2. **Replace `trov:sha256`** with `trov:hash`, specifying the algorithm and hash value via its `trov:hashAlgorithm` and `trov:hashValue` properties. For example, `"trov:sha256": "abc..."` becomes `"trov:hash": { "trov:hashAlgorithm": "sha256", "trov:hashValue": "abc..." }`.
-3. **Add `trov:vocabularyVersion`** to the TRO root object, with the value `"0.1"`.
+3. **Add `trov:vocabularyVersion`** to the TRO root object, with the value `"0.2"`.
 4. **Rename artifact location terms.** `trov:ArtifactLocus` → `trov:ArtifactLocation`, `trov:hasLocus` → `trov:hasArtifactLocation`, `trov:hasArtifact` (on locations) → `trov:artifact`, `trov:hasLocation` → `trov:path`.
 5. **Add `trov:signingMechanism`** to the TRO root object, with a value of `{ "@id": "trov:GPGSigning" }` or `{ "@id": "trov:X509CMSSigning" }`.
 6. **Add an `@base` property** to the `@context`, with a value unique to each TRO.
-7. **Replace `trov:name` and `trov:description`** in the TRS declaration with `schema:name` and `schema:description`. The terms `trov:owner`, `trov:contact` and `trov:url` have no TROV 0.1 equivalent; schema.org terms such as `schema:url` and `schema:email` can carry the same information.
+7. **Replace `trov:name` and `trov:description`** in the TRS declaration with `schema:name` and `schema:description`. The terms `trov:owner`, `trov:contact` and `trov:url` have no TROV 0.2 equivalent; schema.org terms such as `schema:url` and `schema:email` can carry the same information.
 8. **If your TRS writes `schema:creator`**, make its value an object, a `schema:Person` or `schema:Organization`, instead of a string.
 9. **Update the `schema:` namespace URI** in the `@context` from `https://schema.org` to `https://schema.org/`.
 
@@ -194,5 +191,6 @@ If your TRS writes pre-release TRO declarations, make the following changes so t
 
 | Date | Change |
 |------|--------|
+| 2026-12-15 | Retargeted the migration steps from TROV 0.1 to TROV 0.2. |
 | 2026-12-13 | Added migration steps for `trov:signingMechanism`, `@base`, the TRS declaration's `schema:` terms, `schema:creator` and the `schema:` namespace URI. |
 | 2026-03-09 | Initial publication. |
