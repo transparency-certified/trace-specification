@@ -45,6 +45,21 @@ jobs:
           jupyter-book build --site --html --check-links 2>&1 | tee build.log
           echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
 
+      # PR builds are published as previews, so every page carries a dismissable
+      # banner saying so, stamped with the build time and linking back to the
+      # pull request. Must run after the build and before the deploy below.
+      # Values are passed through env rather than interpolated into the script.
+      - name: Inject preview banner
+        if: |
+          github.event_name == 'pull_request'
+          && hashFiles('_build/html/index.html') != ''
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: >-
+          python3 scripts/inject_preview_banner.py "$(date -u '+%Y-%m-%d %H:%M UTC')"
+          --pr-url "$PR_URL" --pr-number "$PR_NUMBER"
+
       # Preview deploys go to Cloudflare Pages, not GitHub Pages, which only has
       # room for one deployment (production, from main). Skipped for forked PRs:
       # their runs cannot read secrets, and handing a Pages-write token to
