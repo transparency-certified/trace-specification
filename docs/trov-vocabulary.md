@@ -234,10 +234,28 @@ The following capability types are currently defined. This list is designed to g
 (cardinality-constraints)=
 ## Cardinality Constraints
 
-The table below declares the cardinality of each property.
+For each element, the table below gives how many values each of its properties may have.
 
 | Element | Property | Constraint |
 |-------|----------|------------|
+| Arrangement | `trov:hasArtifactLocation` | At least 1 (array) |
+| Arrangement | `rdfs:comment` | At most 1 (string) |
+| Arrangement binding | `trov:arrangement` | Exactly 1 |
+| Arrangement binding | `trov:boundTo` | At most 1 (string) |
+| Artifact | `trov:hash` | At least 1 (object or array) |
+| Artifact | `trov:mimeType` | At most 1 (string) |
+| Composition | `trov:hasFingerprint` | Exactly 1 |
+| Composition | `trov:hasArtifact` | At least 1 |
+| Fingerprint | `trov:hash` | Exactly 1 (object) |
+| Hash | `trov:hashAlgorithm` | Exactly 1 (string) |
+| Hash | `trov:hashValue` | Exactly 1 (string) |
+| Hash | `trov:hashKeyId` | At most 1 (string), only with a keyed algorithm |
+| Location | `trov:artifact` | Exactly 1 |
+| Location | `trov:path` | Exactly 1 (string) |
+| Operating procedure | `rdfs:label` | At most 1 (string) |
+| Operating procedure | `rdfs:comment` | At most 1 (string) |
+| Operating procedure | `rdfs:seeAlso` | At most 1 |
+| Performance attribute | `trov:warrantedBy` | Exactly 1 capability |
 | TRO | `trov:vocabularyVersion` | Exactly 1 (string) |
 | TRO | `trov:wasAssembledBy` | Exactly 1 TRS |
 | TRO | `trov:signingMechanism` | Exactly 1 |
@@ -245,18 +263,23 @@ The table below declares the cardinality of each property.
 | TRO | `trov:createdWith` | At most 1 (object) |
 | TRO | `trov:hasComposition` | Exactly 1 |
 | TRO | `trov:hasArrangement` | At least 1 |
-| TRS | `trov:publicKey` | At most 1 (string). Required for GPG signing. |
-| TSA | `trov:publicKey` | At most 1 (string) |
-| Composition | `trov:hasFingerprint` | Exactly 1 |
-| Composition | `trov:hasArtifact` | At least 1 |
-| Fingerprint | `trov:hash` | Exactly 1 (object) |
-| Artifact | `trov:hash` | At least 1 (object or array) |
-| Artifact | `trov:mimeType` | At most 1 (string) |
-| Arrangement | `trov:hasArtifactLocation` | At least 1 |
-| Location | `trov:artifact` | Exactly 1 |
-| Location | `trov:path` | Exactly 1 (string) |
+| TRO | `trov:hasPerformance` | Any number (array) |
+| TRO | `trov:hasAttribute` | Any number (array) |
+| TRO attribute | `trov:warrantedBy` | At least 1 (object or array) |
+| TRP | `trov:wasConductedBy` | Exactly 1 TRS |
 | TRP | `trov:procedure` | At most 1 |
 | TRP | `trov:command` | At most 1 (string) |
+| TRP | `trov:startedAtTime` | At most 1 (string) |
+| TRP | `trov:endedAtTime` | At most 1 (string) |
+| TRP | `rdfs:comment` | At most 1 (string) |
+| TRP | `trov:accessedArrangement` | Any number (object or array) |
+| TRP | `trov:contributedToArrangement` | Any number (object or array) |
+| TRP | `trov:hasPerformanceAttribute` | Any number (array) |
+| TRS | `trov:publicKey` | At most 1 (string). Required for GPG signing. |
+| TRS | `trov:hasCapability` | Any number (array) |
+| TRS | `trov:hasOperatingProcedure` | Any number (array) |
+| TRS | `trov:customTerm` | Any number (array) |
+| TSA | `trov:publicKey` | At most 1 (string) |
 
 ---
 
