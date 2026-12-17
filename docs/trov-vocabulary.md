@@ -238,18 +238,18 @@ For each element, the table below gives how many values each of its properties m
 
 | Element | Property | Constraint |
 |-------|----------|------------|
-| Arrangement | `trov:hasArtifactLocation` | At least 1 (array) |
+| Arrangement | `trov:hasArtifactLocation` | At least 1, in an array |
 | Arrangement | `rdfs:comment` | At most 1 (string) |
 | Arrangement binding | `trov:arrangement` | Exactly 1 |
 | Arrangement binding | `trov:boundTo` | At most 1 (string) |
-| Artifact | `trov:hash` | At least 1 (object or array) |
+| Artifact | `trov:hash` | At least 1, as an object or an array of objects |
 | Artifact | `trov:mimeType` | At most 1 (string) |
 | Composition | `trov:hasFingerprint` | Exactly 1 |
-| Composition | `trov:hasArtifact` | At least 1 |
+| Composition | `trov:hasArtifact` | At least 1, in an array |
 | Fingerprint | `trov:hash` | Exactly 1 (object) |
 | Hash | `trov:hashAlgorithm` | Exactly 1 (string) |
 | Hash | `trov:hashValue` | Exactly 1 (string) |
-| Hash | `trov:hashKeyId` | At most 1 (string), only with a keyed algorithm |
+| Hash | `trov:hashKeyId` | At most 1 (string) |
 | Location | `trov:artifact` | Exactly 1 |
 | Location | `trov:path` | Exactly 1 (string) |
 | Operating procedure | `rdfs:label` | At most 1 (string) |
@@ -262,23 +262,23 @@ For each element, the table below gives how many values each of its properties m
 | TRO | `trov:wasTimestampedBy` | At most 1 TSA |
 | TRO | `trov:createdWith` | At most 1 (object) |
 | TRO | `trov:hasComposition` | Exactly 1 |
-| TRO | `trov:hasArrangement` | At least 1 |
-| TRO | `trov:hasPerformance` | Any number (array) |
-| TRO | `trov:hasAttribute` | Any number (array) |
-| TRO attribute | `trov:warrantedBy` | At least 1 (object or array) |
+| TRO | `trov:hasArrangement` | At least 1, in an array |
+| TRO | `trov:hasPerformance` | Any number, in an array |
+| TRO | `trov:hasAttribute` | Any number, in an array |
+| TRO attribute | `trov:warrantedBy` | At least 1, as an object or an array of objects |
 | TRP | `trov:wasConductedBy` | Exactly 1 TRS |
 | TRP | `trov:procedure` | At most 1 |
 | TRP | `trov:command` | At most 1 (string) |
 | TRP | `trov:startedAtTime` | At most 1 (string) |
 | TRP | `trov:endedAtTime` | At most 1 (string) |
 | TRP | `rdfs:comment` | At most 1 (string) |
-| TRP | `trov:accessedArrangement` | Any number (object or array) |
-| TRP | `trov:contributedToArrangement` | Any number (object or array) |
-| TRP | `trov:hasPerformanceAttribute` | Any number (array) |
-| TRS | `trov:publicKey` | At most 1 (string). Required for GPG signing. |
-| TRS | `trov:hasCapability` | Any number (array) |
-| TRS | `trov:hasOperatingProcedure` | Any number (array) |
-| TRS | `trov:customTerm` | Any number (array) |
+| TRP | `trov:accessedArrangement` | Any number, as an object or an array of objects |
+| TRP | `trov:contributedToArrangement` | Any number, as an object or an array of objects |
+| TRP | `trov:hasPerformanceAttribute` | Any number, in an array |
+| TRS | `trov:publicKey` | At most 1 (string) |
+| TRS | `trov:hasCapability` | Any number, in an array |
+| TRS | `trov:hasOperatingProcedure` | Any number, in an array |
+| TRS | `trov:customTerm` | Any number, in an array |
 | TSA | `trov:publicKey` | At most 1 (string) |
 
 ---
