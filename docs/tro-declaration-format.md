@@ -173,12 +173,20 @@ Example TRS declaration:
     "trov:publicKey": "...",
     "trov:hasCapability": [
         {
-            "@id": "https://trs.example.org/capability/internet-isolation",
+            "@id": "https://trs.example.org/internet-isolation",
             "@type": "trov:CanProvideInternetIsolation"
         },
         {
-            "@id": "https://trs.example.org/capability/internet-access-recording",
+            "@id": "https://trs.example.org/internet-access-recording",
             "@type": "trov:CanRecordInternetAccess"
+        }
+    ],
+    "trov:hasOperatingProcedure": [
+        {
+            "@id": "https://trs.example.org/isolated-container-run",
+            "@type": "trov:OperatingProcedure",
+            "rdfs:label": "Isolated container run",
+            "rdfs:comment": "Runs the submitted analysis script in a container without Internet access."
         }
     ],
     "trov:customTerm": [
@@ -197,6 +205,7 @@ Example TRS declaration:
 | `trov:publicKey` | string | GPG: **Yes**; X.509/CMS: no | The TRS's public key. Required for GPG signing (binds key to signed content). Not needed for X.509/CMS (certificate is in the `.p7s` file). |
 | `trov:hasCapability` | array | no | Zero or more capability declarations. |
 | `trov:customTerm` | array | no | Declarations of custom terms that extend TROV classes. Each entry names the custom term and the TROV class it extends via `rdfs:subClassOf`. See [TROV Extension Guide](trov-extension-guide.md#declaring-custom-types-in-the-declaration). |
+| `trov:hasOperatingProcedure` | array | no | The operating procedures the TRS declares, which a performance can refer to as the procedure it followed. |
 | `schema:name` | string | no | Short name for the TRS. |
 | `schema:description` | string | no | Human-readable description of the TRS. |
 
@@ -208,6 +217,16 @@ Each **capability** object declares that the TRS is able to enforce a specific t
 | `@type` | string | A capability type from the TROV vocabulary, e.g. `"trov:CanProvideInternetIsolation"`. |
 
 See [TROV Vocabulary Reference — TRS Capability Types](trov-vocabulary.md#predefined-values-trs-capability-types) for the full list of defined capability types.
+
+Each **operating procedure** object describes a procedure the TRS follows when conducting performances:
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `@id` | string | **Yes** | A URL uniquely identifying the procedure. Referenced by `trov:procedure` on performances. |
+| `@type` | string | **Yes** | Must be `"trov:OperatingProcedure"`. |
+| `rdfs:label` | string | no | Short name for the procedure. |
+| `rdfs:comment` | string | no | Description of the procedure. |
+| `rdfs:seeAlso` | object | no | A reference to further information about the procedure, e.g. `{ "@id": "https://docs.example.org/procedures/container-run" }`. |
 
 ---
 
@@ -427,6 +446,8 @@ A performance records a supervised unit of work, typically a computation execute
         "@type": "trov:TrustedResearchPerformance",
         "rdfs:comment": "Execution of analysis workflow",
         "trov:wasConductedBy": { "@id": "https://trs.example.org/" },
+        "trov:procedure": { "@id": "https://trs.example.org/isolated-container-run" },
+        "trov:command": "python scripts/analyze.py",
         "trov:startedAtTime": "2024-06-15T14:00:00Z",
         "trov:endedAtTime":   "2024-06-15T14:25:00Z",
         "trov:accessedArrangement": {
@@ -443,12 +464,12 @@ A performance records a supervised unit of work, typically a computation execute
             {
                 "@id": "trp/0/attribute/0",
                 "@type": "trov:InternetIsolation",
-                "trov:warrantedBy": { "@id": "https://trs.example.org/capability/internet-isolation" }
+                "trov:warrantedBy": { "@id": "https://trs.example.org/internet-isolation" }
             },
             {
                 "@id": "trp/0/attribute/1",
                 "@type": "trov:InternetAccessRecording",
-                "trov:warrantedBy": { "@id": "https://trs.example.org/capability/internet-access-recording" }
+                "trov:warrantedBy": { "@id": "https://trs.example.org/internet-access-recording" }
             }
         ]
     }
@@ -463,6 +484,8 @@ A performance records a supervised unit of work, typically a computation execute
 | `@type` | string | **Yes** | Must be `"trov:TrustedResearchPerformance"`. |
 | `rdfs:comment` | string | no | Human-readable description. |
 | `trov:wasConductedBy` | object | **Yes** | Reference to the TRS, e.g. `{ "@id": "https://trs.example.org/" }`. |
+| `trov:procedure` | object | no | A reference to the TRS's operating procedure that the performance followed, e.g. `{ "@id": "https://trs.example.org/isolated-container-run" }`. |
+| `trov:command` | string | no | The command that started the performance, as one string. |
 | `trov:startedAtTime` | string (ISO 8601) | no | When the performance began, as `YYYY-MM-DDThh:mm:ss`, with its time zone (`Z` or `±hh:mm`, e.g. `-08:00`), optionally with fractional seconds. |
 | `trov:endedAtTime` | string (ISO 8601) | no | When the performance ended, in the same form. |
 | `trov:accessedArrangement` | object or array | no | `ArrangementBinding`(s) for input arrangement(s). Each binding references an arrangement via `trov:arrangement` and optionally specifies a path via `trov:boundTo`. |
@@ -484,7 +507,7 @@ A performance records a supervised unit of work, typically a computation execute
 |-------|------|----------|-------------|
 | `@id` | string | **Yes** | Identifier, conventionally a relative path like `"trp/0/attribute/0"`. |
 | `@type` | string | **Yes** | A performance attribute type, e.g. `"trov:InternetIsolation"`. |
-| `trov:warrantedBy` | object | **Yes** | Reference to the TRS capability that justifies this claim, e.g. `{ "@id": "https://trs.example.org/capability/internet-isolation" }`. |
+| `trov:warrantedBy` | object | **Yes** | Reference to the TRS capability that justifies this claim, e.g. `{ "@id": "https://trs.example.org/internet-isolation" }`. |
 
 See [TROV Vocabulary Reference — TRP Attribute Types](trov-vocabulary.md#predefined-values-trp-attribute-types) for the defined attribute types and their required warranting capabilities.
 
@@ -533,14 +556,14 @@ In this example, the TRO-level claim that all input data is included is warrante
 
 ```json
 "trov:hasCapability": [
-    { "@id": "https://trs.example.org/capability/internet-isolation", "@type": "trov:CanProvideInternetIsolation" }
+    { "@id": "https://trs.example.org/internet-isolation", "@type": "trov:CanProvideInternetIsolation" }
 ],
 ...
 "trov:hasPerformanceAttribute": [
     {
         "@id": "trp/0/attribute/0",
         "@type": "trov:InternetIsolation",
-        "trov:warrantedBy": { "@id": "https://trs.example.org/capability/internet-isolation" }
+        "trov:warrantedBy": { "@id": "https://trs.example.org/internet-isolation" }
     }
 ],
 ...
@@ -622,7 +645,7 @@ The following is a minimal but complete TRO declaration describing a data file a
         "rdfs":   "http://www.w3.org/2000/01/rdf-schema#",
         "trov":   "https://w3id.org/trace/trov/0.2#",
         "schema": "https://schema.org/",
-        "@base":  "https://transparency-certified.github.io/trace-specification/example-trs/tro/3f2a9c/"
+        "@base":  "https://transparency-certified.github.io/example-trs/tro/3f2a9c/"
     },
     "@graph": [
         {
@@ -632,21 +655,29 @@ The following is a minimal but complete TRO declaration describing a data file a
             "trov:vocabularyVersion": "0.2",
             "trov:signingMechanism": { "@id": "trov:GPGSigning" },
 
-            "schema:creator": { "@id": "https://transparency-certified.github.io/trace-specification/example-trs/" },
+            "schema:creator": { "@id": "https://transparency-certified.github.io/example-trs/" },
             "schema:name": "Example analysis TRO",
             "schema:description": "TRO from an analysis reading a data file and a script, producing one output",
             "schema:dateCreated": "2024-06-15T14:30:00Z",
 
             "trov:wasAssembledBy": {
-                "@id": "https://transparency-certified.github.io/trace-specification/example-trs/",
+                "@id": "https://transparency-certified.github.io/example-trs/",
                 "@type": ["trov:TrustedResearchSystem", "schema:Organization"],
                 "schema:name": "Example TRS",
                 "schema:description": "A TRS that enforces Internet isolation",
                 "trov:publicKey": "-----BEGIN PGP PUBLIC KEY BLOCK-----\n...\n-----END PGP PUBLIC KEY BLOCK-----\n",
                 "trov:hasCapability": [
                     {
-                        "@id": "https://transparency-certified.github.io/trace-specification/example-trs/capability/internet-isolation",
+                        "@id": "https://transparency-certified.github.io/example-trs/internet-isolation",
                         "@type": "trov:CanProvideInternetIsolation"
+                    }
+                ],
+                "trov:hasOperatingProcedure": [
+                    {
+                        "@id": "https://transparency-certified.github.io/example-trs/isolated-container-run",
+                        "@type": "trov:OperatingProcedure",
+                        "rdfs:label": "Isolated container run",
+                        "rdfs:comment": "Runs the submitted analysis script in a container without Internet access."
                     }
                 ]
             },
@@ -656,7 +687,7 @@ The following is a minimal but complete TRO declaration describing a data file a
                 "@type": "schema:SoftwareApplication",
                 "schema:name": "Example TRO writer",
                 "schema:softwareVersion": "1.0",
-                "schema:url": "https://transparency-certified.github.io/trace-specification/example-trs/software/"
+                "schema:url": "https://transparency-certified.github.io/example-trs/software/"
             },
 
             "trov:wasTimestampedBy": {
@@ -763,7 +794,9 @@ The following is a minimal but complete TRO declaration describing a data file a
                     "@id": "trp/0",
                     "@type": "trov:TrustedResearchPerformance",
                     "rdfs:comment": "Execution of analysis script",
-                    "trov:wasConductedBy": { "@id": "https://transparency-certified.github.io/trace-specification/example-trs/" },
+                    "trov:wasConductedBy": { "@id": "https://transparency-certified.github.io/example-trs/" },
+                    "trov:procedure": { "@id": "https://transparency-certified.github.io/example-trs/isolated-container-run" },
+                    "trov:command": "python scripts/analyze.py",
                     "trov:startedAtTime": "2024-06-15T14:00:00Z",
                     "trov:endedAtTime":   "2024-06-15T14:25:00Z",
                     "trov:accessedArrangement": {
@@ -780,7 +813,7 @@ The following is a minimal but complete TRO declaration describing a data file a
                         {
                             "@id": "trp/0/attribute/0",
                             "@type": "trov:InternetIsolation",
-                            "trov:warrantedBy": { "@id": "https://transparency-certified.github.io/trace-specification/example-trs/capability/internet-isolation" }
+                            "trov:warrantedBy": { "@id": "https://transparency-certified.github.io/example-trs/internet-isolation" }
                         }
                     ]
                 }
@@ -813,6 +846,7 @@ The following is a minimal but complete TRO declaration describing a data file a
 
 | Date | Change |
 |------|--------|
+| 2026-12-16 | Added `trov:hasOperatingProcedure`, `trov:procedure`, and `trov:command`. |
 | 2026-12-15 | Renumbered as TROV 0.2. Clarified handling of symbolic links. |
 | 2026-12-13 | Made `trov:signingMechanism` required. Required `trov:vocabularyVersion` to match the version in the `trov` prefix. Permitted the `hmac-sha256` hash algorithm. Renamed `trov:IncludesAllInputData` to `trov:IdentifiesAllInputData` in the examples. Stated the required forms of times, relative `@id`s, hash values and the `@base`. |
 | 2026-04-08 | Updated examples and field tables for ArrangementBinding. Fixed `schema:` prefix URI (trailing slash). |

@@ -100,6 +100,12 @@ TRO attribute ───[trov:warrantedBy]───→ TRP attribute ───[tr
 | `trov:TRPAttributeType` | The superclass of custom TRP attribute types, declared with `trov:customTerm`. Subclass of `TRPAttribute`. |
 | `trov:TROAttribute` | A transparency claim about a TRO as a whole, warranted by TRS capabilities, directly or through attributes of its TRPs. Subclass of `TREAttribute`. |
 
+### Operating Procedures
+
+| Class | Description |
+|-------|-------------|
+| `trov:OperatingProcedure` | A procedure a TRS declares, which a TRP can refer to as the procedure it followed. |
+
 ---
 
 (properties)=
@@ -126,6 +132,7 @@ TRO attribute ───[trov:warrantedBy]───→ TRP attribute ───[tr
 | `trov:hasCapability` | `TrustedResearchSystem` | `TRSCapability` | Links a TRS to a capability it declares. |
 | `trov:publicKey` | `TrustedResearchSystem` | Literal | The TRS's public key (optional). Required for GPG signing (binds the key to the signed declaration content). Not needed for X.509/CMS (the certificate chain is in the `.p7s` file). |
 | `trov:customTerm` | `TrustedResearchSystem` | Resource | Declares a custom term that extends a TROV class. Each value is a resource with an `rdfs:subClassOf` triple connecting it to `trov:TRSCapabilityType` (for a capability) or `trov:TRPAttributeType` (for a performance attribute). See [TROV Extension Guide](trov-extension-guide.md#declaring-custom-types-in-the-declaration). |
+| `trov:hasOperatingProcedure` | `TrustedResearchSystem` | `OperatingProcedure` | Links a TRS to an operating procedure it declares. |
 
 ### TRP Properties
 
@@ -139,6 +146,8 @@ TRO attribute ───[trov:warrantedBy]───→ TRP attribute ───[tr
 | `trov:hasPerformanceAttribute` | `TrustedResearchPerformance` | `TRPAttribute` | Links a TRP to a transparency attribute claimed for it. |
 | `trov:startedAtTime` | `TrustedResearchPerformance` | Literal (ISO 8601 string) | When the performance began, in the form given in the [TRO Declaration Format](tro-declaration-format.md). |
 | `trov:endedAtTime` | `TrustedResearchPerformance` | Literal (ISO 8601 string) | When the performance ended, in the form given in the [TRO Declaration Format](tro-declaration-format.md). |
+| `trov:procedure` | `TrustedResearchPerformance` | `OperatingProcedure` | Links a TRP to the TRS's operating procedure it followed. |
+| `trov:command` | `TrustedResearchPerformance` | Literal (string) | The command that started the TRP, as one string. |
 
 ### Composition and Artifact Properties
 
@@ -246,6 +255,8 @@ The table below declares the cardinality of each property.
 | Arrangement | `trov:hasArtifactLocation` | At least 1 |
 | Location | `trov:artifact` | Exactly 1 |
 | Location | `trov:path` | Exactly 1 (string) |
+| TRP | `trov:procedure` | At most 1 |
+| TRP | `trov:command` | At most 1 (string) |
 
 ---
 
@@ -257,7 +268,7 @@ TROV uses terms from the following external vocabularies:
 | Prefix | Namespace | Usage |
 |--------|-----------|-------|
 | `rdf:` | `http://www.w3.org/1999/02/22-rdf-syntax-ns#` | `rdf:type` |
-| `rdfs:` | `http://www.w3.org/2000/01/rdf-schema#` | `rdfs:comment`, `rdfs:Class`, `rdfs:subClassOf` |
+| `rdfs:` | `http://www.w3.org/2000/01/rdf-schema#` | `rdfs:comment`, `rdfs:label`, `rdfs:seeAlso`, `rdfs:Class`, `rdfs:subClassOf` |
 | `schema:` | `https://schema.org/` | `schema:Organization`, `schema:creator`, `schema:name`, `schema:description`, `schema:dateCreated`. Optional — used in tro-utils for TRO and TRS metadata but not required for conformance. See [TRO Declaration Format — The `@context` Block](tro-declaration-format.md#the-context-block). |
 
 ---
@@ -281,6 +292,7 @@ TROV uses terms from the following external vocabularies:
 
 | Date | Change |
 |------|--------|
+| 2026-12-16 | Added `trov:OperatingProcedure`, `trov:hasOperatingProcedure`, `trov:procedure`, and `trov:command`. |
 | 2026-12-15 | Renumbered as TROV 0.2. |
 | 2026-12-13 | Added `trov:signingMechanism`, `trov:hashKeyId` and the `hmac-sha256` hash algorithm. Replaced the predefined capabilities and attributes with 13 capabilities, 7 TRP attributes and 7 TRO attributes. Renamed `trov:IncludesAllInputData` to `trov:IdentifiesAllInputData`. Added `trov:TRSCapabilityType` and `trov:TRPAttributeType`, and stated the length of each hash algorithm's values. |
 | 2026-04-08 | Added `ArrangementBinding` class, `trov:arrangement` and `trov:boundTo` properties. Updated ranges of `accessedArrangement`/`contributedToArrangement` to `ArrangementBinding`. |
